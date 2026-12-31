@@ -1,0 +1,11 @@
+Use your built-in image generation tool to make ONE picture, landscape 3:2 (1536x1024), at the highest quality it offers. Do not write code, do not draw with scripts, do not touch any files.
+
+The attached picture sets the style exactly: flat editorial illustration without outlines, big simple shapes, soft volume made only of coarse sprayed grain (airbrush and stipple), near-black charcoal room #15151c, periwinkle blue #6466ed, lilac pink #d3a9dd, off-white #f6f2fc, hot orange #ff5136. Same palette, same grain, same light.
+
+NEW PICTURE: the same room, now seen through the streamer's own eyes, sitting at the desk and looking straight ahead at the display, slightly from above onto the table.
+
+- In the middle, seen EXACTLY from the front, without any perspective: one large flat widescreen display. Its glass is a perfect upright 16:9 rectangle with straight edges and slightly rounded corners, one flat even near-black colour (#0b0b10), completely empty: no reflection, no grain, no picture, no icon. Around it a thin black bezel and a periwinkle blue frame, even on all four sides. The glass is centred left to right, 62 percent of the picture wide. The top of the frame is 5 percent below the upper edge of the picture. Below it a short lilac stand with a wide foot on the table.
+- A very wide, completely EMPTY table in deep periwinkle blue, seen a little from above. Its far edge runs behind the display at about 58 percent of the height and curves gently (as through a wide lens, lower at the left and right). It fills the whole lower part of the picture down to the lower edge. Soft sprayed light falls on the middle of the table; it gets darker towards the lower corners. A soft sprayed shadow lies under the display and its stand.
+- Behind the table a dark charcoal room with large clouds of sprayed periwinkle and lilac light low at the left and at the right, fading upwards into near-black. The upper corners are near-black.
+
+Nothing else at all: no keyboard, no mouse, no microphone, no objects, no lamp, no cables, no hands, no people, no chair, no text, no letters, no logo, no watermark, no border.

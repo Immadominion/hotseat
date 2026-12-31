@@ -1,0 +1,1 @@
+{ "name": "High Rise", "line": "Stack a very odd block of flats", "hint": "Press to drop the next floor", "kind": "Skill", "with": ["pad", "mouse"], "labels": { "a": "Drop" }, "by": "Hotseat", "licence": "MIT", "front": 7, "colour": "#d9603b", "tags": ["Record hunt"], "core": "canvas", "file": "game.js" }

@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en" data-picture="/a/scene.webp" data-mic="/a/mic.js" data-twitch="{{twitch}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{{name}}</title>
+<meta name="description" content="{{title}}. {{line}}">
+<meta property="og:title" content="{{title}}">
+<meta property="og:description" content="{{line}}">
+<meta property="og:image" content="{{address}}/a/card.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:site_name" content="{{name}}">
+<meta name="theme-color" content="#15151c">
+<link rel="icon" href="/a/icon.svg" type="image/svg+xml">
+<link rel="preload" href="/a/flex.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/a/style.css">
+<link rel="preload" href="/a/scene.webp" as="fetch" crossorigin>
+<script type="module" src="/a/main.js" fetchpriority="high"></script>
+</head>
+<body data-view="front" data-wait="{{room}}">
+<canvas id="stage" aria-label="A live computer screen"></canvas>
+<canvas id="over" aria-hidden="true"></canvas>
+<header>
+  <a class="name" href="/"><svg class="mark" viewBox="0 0 100 100" aria-hidden="true"><path d="M9.5 8.5h17l8 41h31c12 0 20 8 20 20v22h-18V73c0-3-2-5-5-5H42v23.5H24V68z" fill="currentColor" stroke="currentColor" stroke-width="5" stroke-linejoin="round"/><circle cx="57.5" cy="24" r="19" fill="#ff5136"/></svg>{{name}}</a>
+  <p id="round" role="status" hidden></p>
+  <p id="who" role="status" hidden><i></i><span id="whose"></span><span id="queue"></span></p>
+  <nav id="links"><button class="word" id="games_">Games</button><a href="/docs">Docs</a><a id="mine" href="/" hidden></a><form id="account" method="post" action="/twitch/out" hidden><button class="word">Sign out</button></form></nav>
+</header>
+<div id="top">
+<h1 id="head"><span>Let your viewers</span> <span>play on your stream.</span></h1>
+<p id="sub">They join from their own phone or laptop, one at a time or all at once. You keep the best try, and they stay for the next one.</p>
+</div>
+<div id="cast" hidden></div>
+<a id="terms" href="/terms">Terms</a>
+<p id="note" role="status" hidden></p>
+<nav id="dock">
+  <button id="start" class="pill lit">Start your room</button>
+  <button id="grab" class="pill lit" data-do="grab" hidden>It’s your turn<small id="count"></small></button>
+  <p id="ahead" role="status" hidden></p>
+  <a id="go" class="pill" hidden></a>
+  <a id="also" class="pill" hidden></a>
+  <button id="everyone" class="pill" hidden>Everyone try<small></small></button>
+  <button id="over_" class="pill" hidden>Start over</button>
+  <button id="done" class="pill lit" hidden>Done</button>
+</nav>
+<div id="pov" class="gone">
+  <i id="desk"></i>
+  <i id="dark"><i id="lamp"></i></i>
+  <i id="strip"><b></b></i>
+  <video id="self" muted playsinline hidden></video>
+  <button class="thing" id="t-games"><i></i><span>Pick a game</span></button>
+  <button class="thing" id="t-invite"><i></i><canvas id="qr" width="1" height="1"></canvas><span>Get your viewers in</span></button>
+  <button class="thing" id="t-rules"><i></i><b id="written"></b><u></u><span>Set a challenge</span></button>
+  <button class="thing" id="t-everyone"><i></i><span>Everyone try</span></button>
+  <button class="thing" id="t-robot"><i></i><span>Let your AI help</span></button>
+  <button class="thing" id="t-live"><i></i><b id="onair">Off air</b><span>Go live</span></button>
+</div>
+<button id="again" hidden aria-label="Start this game over"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12a7 7 0 1 0 2.2-5.1M5 4.5V9h4.5"/></svg><span>Start over</span></button>
+<div id="hands"></div>
+<div id="hold" hidden><b></b><button id="give"></button><button id="remove">Remove</button></div>
+<p id="hints" hidden></p>
+<div id="pad" hidden></div>
+
+<section class="panel" id="p-invite" aria-label="Get your viewers in" hidden>
+  <h2>They play from<br>their own phone</h2>
+  <p>Put this link in your chat, or let them point a camera at your stream.</p>
+  <button id="link" class="big"></button>
+  <ol id="people"></ol>
+</section>
+<section class="panel" id="p-rules" aria-label="The challenge and the rules" hidden>
+  <h2>Dare them</h2>
+  <label class="write"><input id="goal" maxlength="60" placeholder="Can you beat my score?" autocomplete="off" aria-label="The challenge"></label>
+  <p class="rules">This is <input id="name" maxlength="25" aria-label="Your name" autocomplete="off">’s room. <span id="turns_">Everybody gets <button data-say="turn"></button></span>, and it is <button data-say="price"></button>. <button data-say="seat"></button> When I leave, <button data-say="stays"></button>.</p>
+  <form id="charge" hidden><label>A turn costs $<input id="dollars" inputmode="decimal" maxlength="6" placeholder="1"></label><label>paid to my wallet <input id="wallet" maxlength="42" placeholder="0x…" spellcheck="false" autocomplete="off"></label><button class="go">Save</button><small>It goes straight to you in USDC on Base. We never hold it, and we take nothing.</small></form>
+  <form id="points" hidden><label>A turn costs <input id="cost" inputmode="numeric" maxlength="7"> channel points</label><button class="go">Save</button></form>
+  <small id="earned"></small>
+</section>
+<section class="panel" id="p-robot" aria-label="Your AI assistant" hidden>
+  <h2>Your AI can run<br>this room for you</h2>
+  <p>Give this link to Claude, ChatGPT, Cursor, or any assistant that takes a connector (MCP).</p>
+  <button id="helper" class="go">Copy the link</button>
+  <ul id="says"><li>“Make a game where everyone is a chicken crossing the road, and put it on.”</li><li>“Every ten minutes, start a round and keep the funniest one.”</li><li>“Play against my viewers. Go easy on them.”</li></ul>
+  <small>Whoever has the link can run your room. <button class="word" id="anew" hidden>Make a new one</button></small>
+</section>
+<section class="panel" id="p-live" aria-label="Go live" hidden>
+  <h2 id="livehead">Go live on</h2>
+  <div id="ways" role="tablist"><button data-way="x">X</button><button data-way="youtube">YouTube</button><button data-way="twitch">Twitch</button><button data-way="kick">Kick</button><button data-way="other">Other</button><button data-way="obs">OBS</button></div>
+  <div id="how"></div>
+  <form id="keys"><label id="to_">Address<input id="to" placeholder="rtmp://" spellcheck="false" autocomplete="off" maxlength="300"></label><label id="key_">Stream key<input id="key" spellcheck="false" autocomplete="off" maxlength="400"></label><button id="live" class="go">Go live</button><button type="button" class="word" id="forget" hidden>Forget my key</button></form>
+  <p id="air" role="status"></p>
+  <p id="face"><button id="cam" class="word">Camera</button><button id="mic" class="word">Microphone</button></p>
+</section>
+<div id="choice" role="dialog" aria-label="Others used it while you were away" hidden><p>Your viewers kept playing while you were away.</p><button id="keepit" class="pill lit">Keep it</button><button id="putback" class="pill">Put mine back</button></div>
+<section id="shelf" role="dialog" aria-label="Games" hidden>
+  <h2>Pick a game</h2>
+  <button id="shut" aria-label="Close"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="m1 1 8 8m0-8-8 8"/></svg></button>
+  <div id="tapes"></div>
+</section>
+<i id="flight" hidden></i>
+<dialog id="purse" aria-labelledby="purse_"><h2 id="purse_"></h2><p></p><div></div><button class="word" value="">Not now</button></dialog>
+<p id="cheer" role="status" hidden></p>
+<p id="drop_">Let go, and it is on your screen</p>
+<div id="keep"></div>
+<p id="said" role="status" hidden></p>
+<p id="sorry" role="alert"></p>
+</body>
+</html>

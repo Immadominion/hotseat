@@ -1,0 +1,1 @@
+{ "name": "The Claw", "line": "Thirty fat friends. One wobbly claw.", "hint": "Point, press, hold your breath", "kind": "Skill", "with": ["mouse"], "by": "Hotseat", "licence": "MIT", "front": 4, "colour": "#e8482f", "tags": ["One shot"], "core": "canvas", "file": "game.js" }

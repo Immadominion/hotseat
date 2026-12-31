@@ -1,0 +1,1 @@
+{ "name": "The Powder Toy", "line": "Pour lava, light fuses, build a bomb", "hint": "Pick something and pour it", "kind": "Sandbox", "with": ["mouse"], "by": "The Powder Toy community", "licence": "GPL-3.0", "link": "https://powdertoy.co.uk/", "colour": "#101014", "tags": ["Sandbox", "Physics"], "core": "thepowdertoy" }

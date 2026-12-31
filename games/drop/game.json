@@ -1,0 +1,1 @@
+{ "name": "Drop", "line": "Draw a line, let the ball roll", "hint": "Draw a path to the cup", "kind": "Puzzle", "with": ["mouse"], "by": "Hotseat", "licence": "MIT", "colour": "#e9d9b8", "tags": ["Draw", "Physics"], "core": "drop", "hidden": true }

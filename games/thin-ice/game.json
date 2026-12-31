@@ -1,0 +1,1 @@
+{ "name": "Thin Ice", "line": "Penguins, jumpers, and less and less ice", "hint": "Knock the others in the sea", "kind": "Party", "with": ["pad"], "players": 8, "labels": { "a": "Dash" }, "by": "Hotseat", "licence": "MIT", "front": 1, "colour": "#1c6474", "tags": ["8 players"], "core": "canvas", "file": "game.js" }

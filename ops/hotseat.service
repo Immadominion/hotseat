@@ -1,0 +1,16 @@
+# The server, as a service of the user who runs it. ops/install.sh puts it in place.
+[Unit]
+Description=Hotseat
+After=network-online.target
+
+[Service]
+WorkingDirectory=%h/hotseat/server
+EnvironmentFile=%h/hotseat.env
+ExecStart=/usr/local/bin/node src/main.ts
+# Neither it nor the mixer it starts can become anybody else, whatever pictures they are sent.
+NoNewPrivileges=yes
+Restart=always
+RestartSec=1
+
+[Install]
+WantedBy=default.target

@@ -1,0 +1,1 @@
+{ "name": "One Putt", "line": "Nine tiny islands. One shot at each.", "hint": "Pull back and let go", "kind": "Skill", "with": ["mouse"], "by": "Hotseat", "licence": "MIT", "front": 0, "colour": "#f2a65a", "tags": ["One shot"], "core": "canvas", "file": "game.js" }

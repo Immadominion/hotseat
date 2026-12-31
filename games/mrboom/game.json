@@ -1,0 +1,1 @@
+{ "name": "Mr.Boom", "line": "Eight players, one room, too many bombs", "hint": "Blow up the others", "kind": "Party", "with": ["pad"], "players": 8, "labels": { "a": "Drop bomb", "b": "Set it off" }, "by": "Remdy Software", "licence": "MIT", "link": "https://github.com/Javanaise/mrboom-libretro", "colour": "#2a63c9", "tags": ["8 players"], "core": "mrboom", "off": true }

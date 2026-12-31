@@ -1,0 +1,14 @@
+{
+  "name": "hotseat-web",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.ts",
+    "check": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0",
+    "lean-qr": "^2.7.4",
+    "typescript": "^5.9.0"
+  }
+}

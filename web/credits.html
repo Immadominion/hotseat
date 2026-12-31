@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en" data-contact="{{contact}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Credits - {{name}}</title>
+<meta name="theme-color" content="#15151c">
+<link rel="icon" href="/a/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/a/style.css">
+</head>
+<body class="text docs">
+<svg class="grain" aria-hidden="true"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency=".9" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 .5  0 0 0 0 .5  0 0 0 0 .5  1.6 0 0 0 -.4"/></filter><rect width="100%" height="100%" filter="url(#n)"/></svg>
+<header><a class="name" href="/"><svg class="mark" viewBox="0 0 100 100" aria-hidden="true"><path d="M9.5 8.5h17l8 41h31c12 0 20 8 20 20v22h-18V73c0-3-2-5-5-5H42v23.5H24V68z" fill="currentColor" stroke="currentColor" stroke-width="5" stroke-linejoin="round"/><circle cx="57.5" cy="24" r="19" fill="#ff5136"/></svg>{{name}}</a><nav id="links"><a href="/docs">Docs</a><a href="/terms">Terms</a></nav></header>
+<div class="page one">
+<article>
+<h1>Made by many.</h1>
+<p class="lead">Some of the games here are ours. The others were made by people who let everybody play them, change them and pass them on. Go and see what else they make.</p>
+<h2>Games</h2>
+<table class="who">
+{{credits}}
+</table>
+<h2>What plays them</h2>
+<p>Every one of these is free software, used as it was built by the <a href="https://www.libretro.com/">libretro</a> team. Each name leads to its source.</p>
+<table class="who">
+  <tr><td><a href="https://mgba.io/">mGBA</a></td><td>endrift and others</td><td>MPL-2.0</td></tr>
+  <tr><td><a href="https://github.com/libretro/gambatte-libretro">Gambatte</a></td><td>Sindre Aamås and others</td><td>GPL-2.0</td></tr>
+  <tr><td><a href="https://github.com/libretro/nestopia">Nestopia UE</a></td><td>Martin Freij, R. Danbrook and others</td><td>GPL-2.0 or later</td></tr>
+  <tr><td><a href="https://github.com/libretro/bsnes-mercury">bsnes-mercury</a></td><td>Near, Alcaro and others</td><td>GPL-3.0</td></tr>
+  <tr><td><a href="https://github.com/Clownacy/clownmdemu-libretro">ClownMDEmu</a></td><td>Clownacy</td><td>AGPL-3.0</td></tr>
+  <tr><td><a href="https://github.com/libretro/libretro-prboom">PrBoom</a></td><td>Florian Schulze, id Software and others</td><td>GPL-2.0</td></tr>
+  <tr><td><a href="https://github.com/schellingb/dosbox-pure">DOSBox Pure</a></td><td>Bernhard Schelling, the DOSBox team</td><td>GPL-2.0</td></tr>
+  <tr><td><a href="https://tic80.com/">TIC-80</a></td><td>Vadim Grigoruk and others</td><td>MIT</td></tr>
+  <tr><td><a href="https://wasm4.org/">WASM-4</a></td><td>Bruno Garcia and others</td><td>ISC</td></tr>
+</table>
+<h2>What carries them</h2>
+<table class="who">
+  <tr><td><a href="https://github.com/quickjs-ng/quickjs">QuickJS-ng</a></td><td>Fabrice Bellard, Charlie Gordon and others</td><td>MIT</td></tr>
+  <tr><td><a href="https://www.videolan.org/developers/x264.html">x264</a></td><td>VideoLAN</td><td>GPL-2.0 or later</td></tr>
+  <tr><td><a href="https://opus-codec.org/">Opus</a></td><td>Xiph.Org</td><td>BSD-3-Clause</td></tr>
+  <tr><td><a href="https://ffmpeg.org/">FFmpeg</a></td><td>the FFmpeg developers</td><td>GPL-2.0 or later</td></tr>
+  <tr><td><a href="https://www.cairographics.org/">cairo</a> and <a href="https://pango.gnome.org/">Pango</a></td><td>their authors</td><td>LGPL-2.1</td></tr>
+  <tr><td><a href="https://box2d.org/">Box2D</a></td><td>Erin Catto</td><td>MIT</td></tr>
+  <tr><td><a href="https://github.com/mackron/miniaudio">miniaudio</a> and <a href="https://github.com/nothings/stb">stb</a></td><td>David Reid, Sean Barrett</td><td>Public domain or MIT</td></tr>
+</table>
+<h2>Letters</h2>
+<p>Google Sans Flex, Inter, Anton, Press Start 2P, JetBrains Mono, Playfair Display, Fredoka and Noto, all under the SIL Open Font Licence.</p>
+<p>The words of each licence come with its source.<span class="contact"> Something of yours should not be here, or is named wrong? Write to {{contact}} and we put it right.</span></p>
+</article>
+</div>
+</body>
+</html>

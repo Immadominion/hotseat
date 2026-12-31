@@ -1,0 +1,17 @@
+Use your built-in image generation tool to make ONE picture, landscape 3:2 (1536x1024), at the highest quality it offers. Do not write code, do not draw with scripts, do not touch any files.
+
+The attached picture sets the style exactly: flat editorial illustration without outlines, big simple shapes, soft volume made only of coarse sprayed grain (airbrush and stipple), periwinkle blue #6466ed, lilac pink #d3a9dd, off-white #f6f2fc, near-black #15151c, hot orange #ff5136. Same palette, same grain, light from above in front.
+
+A sheet of SIX separate objects that stand on a table, each seen from the front and slightly from above, as somebody sitting at the table sees them. Two rows of three, the same size for each, a lot of empty space around every one, none touching another or the border. The background is ONE perfectly flat pure green #00ff00 everywhere, with no shadow, no grain, no floor and no gradient on it. No green anywhere in the objects.
+
+Upper row, left to right:
+1. A leaning, slightly untidy pile of seven thick game boxes (like old video cassettes in cases) lying flat on top of each other, seen from their long narrow side, each box in another colour of the palette (blue, off-white, orange, lilac, black, light blue, pink), with blank labels, chunky and full of character. One of them sticks out as if somebody just pulled it.
+2. A modern smartphone standing upright in a small round orange stand, seen from the front. Its screen is ONE flat even off-white colour #f6f2fc without anything on it. Black body, thick rounded corners.
+3. A light box sign for a studio door: a wide low rounded box with a near-black frame on two little feet, its front one flat even hot orange #ff5136 glowing panel without any letters on it.
+
+Lower row, left to right:
+4. A thick pad of paper notes, off-white, lying a little turned, seen from above at a slant, the upper sheet curling at one lower corner, empty, with a chunky black felt pen lying beside it.
+5. A big dome push button as in a game show: a large glossy hot orange dome on a thick round off-white base with a near-black ring. Heavy, inviting to slam with a flat hand.
+6. A small friendly toy robot: a chunky periwinkle blue body, a lilac head with a near-black face plate and two round off-white eyes, one short antenna with an orange ball, stubby arms, one of them raised a little as if waving.
+
+No text, no letters, no numbers, no logos, no watermark.

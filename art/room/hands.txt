@@ -1,0 +1,14 @@
+Use your built-in image generation tool to make ONE picture, landscape 3:2 (1536x1024), at the highest quality it offers. Do not write code, do not draw with scripts, do not touch any files.
+
+The attached picture sets the style exactly: flat editorial illustration without outlines, big simple shapes, soft volume made only of coarse sprayed grain (airbrush and stipple). The same kind of hands and thick soft sleeves as in it.
+
+A sheet of EIGHT separate raised arms, two rows of four, the same size for each, none touching another. Each arm comes straight up from below: the lower half is a thick soft hoodie sleeve with a ribbed cuff, cut off straight at the bottom; the upper half is the hand. All people want to be picked. Seen from the back or the front of the hand, natural size, ONE thumb and FOUR fingers each, no doubled or missing fingers. Different people, different skin: deep brown, pale pink, light tan, medium brown, very dark brown, olive, freckled fair, warm brown.
+
+The hands, upper row left to right: 1 open hand stretched up as high as it goes, fingers spread; 2 one finger pointing up; 3 reaching and grabbing, fingers bent like a claw; 4 waving, tilted to one side.
+Lower row: 5 a fist with the thumb up; 6 peace sign; 7 open hand, fingers together, eager; 8 fingers crossed.
+
+EVERY sleeve is the same pure strong magenta #ff00ff, with the sprayed grain shading made of darker magenta only, so that its colour can be replaced later. Nothing else in the picture is magenta or pink-purple.
+
+The background is ONE perfectly flat pure green #00ff00 everywhere, with no shadow, no grain and no gradient on it. No green anywhere in the arms.
+
+No text, no letters, no logos, no jewellery, no watermark, no border.

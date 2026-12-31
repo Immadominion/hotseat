@@ -1,0 +1,14 @@
+#!/bin/sh
+# The computer's one command. It makes the disk read-only and keeps one program going: guest/arcade/computer.cpp, which plays the
+# game as the user "play" and sends picture and sound out as the user "seat". If either half ends, both come back.
+set -u
+# What a game saves goes to a small space in memory, which is part of the moment like all the rest. So nothing can fill our disk.
+mkdir -p /home/play
+mount -t tmpfs -o size=64m,nr_inodes=4k,nosuid,nodev,noexec,mode=700 tmpfs /home/play
+chown play:play /home/play
+mount -o remount,size=8m,nr_inodes=1k,nosuid,nodev,noexec /tmp 2>/dev/null || mount -t tmpfs -o size=8m,nr_inodes=1k,nosuid,nodev,noexec tmpfs /tmp
+mount -o remount,size=8m,nr_inodes=1k,nosuid,nodev,noexec /dev/shm 2>/dev/null
+mount -o remount,size=8m,nosuid,nodev /run 2>/dev/null; chmod 755 /run # it comes open to everybody, and half of the memory large
+mount -o remount,ro / || echo "the disk stays writable"
+cd /home/play
+while :; do /usr/local/bin/computer 7000 /usr/lib/hotseat/cores /usr/share/hotseat/fonts; sleep 0.3; done

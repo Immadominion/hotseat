@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en" data-twitch="{{twitch}}" data-pay="{{pay}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How it works - {{name}}</title>
+<meta name="description" content="Pick a game, go live, and your viewers play it from their own phone or laptop. Bring your own game, or let your AI make one.">
+<meta name="theme-color" content="#15151c">
+<link rel="icon" href="/a/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/a/style.css">
+</head>
+<body class="text docs">
+<svg class="grain" aria-hidden="true"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency=".9" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 .5  0 0 0 0 .5  0 0 0 0 .5  1.6 0 0 0 -.4"/></filter><rect width="100%" height="100%" filter="url(#n)"/></svg>
+<header><a class="name" href="/"><svg class="mark" viewBox="0 0 100 100" aria-hidden="true"><path d="M9.5 8.5h17l8 41h31c12 0 20 8 20 20v22h-18V73c0-3-2-5-5-5H42v23.5H24V68z" fill="currentColor" stroke="currentColor" stroke-width="5" stroke-linejoin="round"/><circle cx="57.5" cy="24" r="19" fill="#ff5136"/></svg>{{name}}</a><nav id="links"><form method="post" action="/start"><button class="word">Start your room</button></form></nav></header>
+<div class="page">
+<nav class="side" aria-label="On this page">
+  <a href="#start">Set it up</a>
+  <a href="#go-live">Go live</a>
+  <a href="#play">How they play</a>
+  <a href="#games">The games</a>
+  <a href="#yours">Your own game</a>
+  <a href="#studios">If you make games</a>
+  <a href="#dare">The dare</a>
+  <a href="#a-price" class="paid">Charge for a turn</a>
+  <a href="#control">You are in charge</a>
+  <a href="#assistant">Your AI</a>
+  <a href="#questions">Questions</a>
+</nav>
+<article>
+<h1>Live in a minute.</h1>
+<p class="lead">You open a computer in your browser. It is not yours, it is one of ours. You put a game on it and show it on your stream, and your viewers play that game from their own phone or laptop.</p>
+
+<h2 id="start">Four steps</h2>
+<ol class="steps">
+  <li><h3>Start your room</h3><p>One press on the front page. There is no sign-up and nothing to install. Your desk opens with a game already running.</p></li>
+  <li><h3>Pick a game</h3><p>The tapes on the left of your desk. Pull one out to see it move, then put it on.</p></li>
+  <li><h3>Go live</h3><p>The sign on the right. Choose where you stream, paste your stream key, press <b>Go live</b>. You do not need OBS.</p></li>
+  <li><h3>Let them in</h3><p>The phone has the link for your chat. Your stream shows it too, as a code to scan. Whoever opens it plays, without an account.</p></li>
+</ol>
+<figure><img src="/a/doc-view.webp" width="1456" height="819" alt="What your stream looks like: the game, the names of those who play, and a code to scan" loading="lazy"><figcaption>What goes out on your stream.</figcaption></figure>
+
+<h2 id="go-live">Go live</h2>
+<p>Your picture goes from our computer straight to your platform, so a slow laptop or a slow line does not matter. You can add your camera and your voice.</p>
+<ul>
+  <li><b>X.</b> In X’s Live Studio press <b>New Livestream</b> and make a source. X shows an address and a stream key. Paste both here and go live, then press <b>Go Live</b> on X as well.</li>
+  <li><b>YouTube.</b> In YouTube Studio press <b>Create</b>, then <b>Go live</b>. Paste the stream key.</li>
+  <li><b>Twitch.</b> Your key is in your Twitch settings, under Stream.</li>
+  <li><b>Kick.</b> Copy the address and the key from your Kick settings.</li>
+  <li><b>Anywhere else</b> that gives you an RTMP address and a key.</li>
+  <li><b>OBS.</b> If you have a scene of your own, add a <b>Browser</b> source with the link from the sign, 1920 wide and 1080 high.</li>
+</ul>
+<p>We keep your key locked so that you paste it once. <b>Forget my key</b> throws it away. It is never on the computer your viewers play on.</p>
+
+<h2 id="play">How they play</h2>
+<h3>All at once</h3>
+<p>Up to eight people in one game, each with a character in their colour and with their name on it. A phone turns into a controller. If more want in, they take turns.</p>
+<h3>One at a time</h3>
+<p>One viewer plays, and everybody else watches and gets in line. You choose how long a turn lasts, from 30 seconds to 10 minutes.</p>
+<h3>Everyone try</h3>
+<p>The big red button, for games that one person plays. The computer is copied exactly as it is at that moment, and each viewer gets a copy of their own. All the tries are on your stream side by side. You keep the best one, and the game carries on from there.</p>
+<figure><img src="/a/doc-round.webp" width="1456" height="819" alt="Everyone try: several copies of the same game side by side, each with a name under it" loading="lazy"><figcaption>The same moment, a copy each.</figcaption></figure>
+
+<h2 id="games">The games</h2>
+<p>Some we made for this: people who have never seen them know what to do in three seconds, and they are over in a minute or two. Others are free classics whose makers let everybody play them. <a href="/credits">Who made what</a>.</p>
+<table class="who shelf">
+{{shelf}}
+</table>
+
+<h2 id="yours">Your own game</h2>
+<p>Drop a file anywhere on your room’s page, and it is on your stream a few seconds later. Up to 40 MB, and only games you have the right to use.</p>
+<table>
+  <tr><th>.html .js</th><td>A web game in one file, drawn on a 2D canvas</td></tr>
+  <tr><th>.gb .gbc .gba</th><td>Game Boy, Game Boy Color, Game Boy Advance</td></tr>
+  <tr><th>.nes .sfc .md</th><td>NES, SNES, Mega Drive</td></tr>
+  <tr><th>.tic .wasm</th><td>TIC-80 and WASM-4 cartridges</td></tr>
+  <tr><th>.wad</th><td>Doom levels</td></tr>
+  <tr><th>.zip</th><td>DOS games</td></tr>
+</table>
+<p>No game? Any AI can write one. On the tape called <b>Yours</b> press <b>Copy the words for my AI</b>, paste them, and say what you want. Everything it needs to know is at <a href="/making">{{address}}/making</a>.</p>
+
+<h2 id="studios">If you make games</h2>
+<p>Put your demo in the hands of a streamer’s whole audience, with no download between watching and playing.</p>
+<ol class="steps">
+  <li><h3>Bring your build</h3><p>Start a room and drop your game in. Play it there yourself first.</p></li>
+  <li><h3>Press Share it</h3><p>You get one link. Only games you share can be opened by others.</p></li>
+  <li><h3>Send the link to streamers</h3><p>Whoever opens it has a room with your game already on. They go live, and their viewers are playing it.</p></li>
+</ol>
+
+<h2 id="dare">The dare</h2>
+<p>The note on your desk. Say what they should do, in a few words: “Can you beat my score?” It stands above the game on your stream, and it is the title people see when your link is shared.</p>
+<p>It is a place for a sponsor too: an ad that your viewers play instead of skip.</p>
+
+<div class="paid">
+<h2 id="a-price">Charge for a turn</h2>
+<p>On the same note, press <b>free</b> and set a price. Viewers pay from their own wallet, in USDC on Base, and it goes straight to yours. We never hold it and we take nothing.</p>
+<ul>
+  <li><b>What they buy is time.</b> A turn of the length you set. Nothing can be won with it.</li>
+  <li><b>A turn that did not happen is not lost.</b> If you stop before it is their go, it waits for them until you are back.</li>
+  <li><b>AI agents can pay too.</b> They use x402, the open way to pay on the web, with nothing to set up.</li>
+</ul>
+<p>Each platform has its own rules on selling things to viewers. Look at yours before you set a price.</p>
+</div>
+
+<h2 id="control">You are in charge</h2>
+<ul>
+  <li><b>Everybody in your room is a hand at the edge of your desk.</b> Click one to end their turn, to let them in next, or to put them out. Whoever is put out cannot come back for six hours.</li>
+  <li><b>The mouse is yours</b> whenever nobody else is playing.</li>
+  <li><b>Only I play</b> on your note keeps everybody’s hands off until you say so.</li>
+  <li><b>Start over</b>, in the corner of the screen, puts the game back to how it opened.</li>
+  <li><b>When you leave</b> the room closes, or they keep playing without you. When you come back you keep what they did or put yours back.</li>
+</ul>
+<p>Nobody ever touches your own computer. Your files, your accounts and your stream key are not on the one they use, and the games on it cannot reach the internet.</p>
+
+<h2 id="assistant">Your AI</h2>
+<p>The robot on your desk has a link for Claude, ChatGPT, Cursor or any assistant that takes a connector (MCP). With it your AI runs the room while you talk. In Claude Code that is one line:</p>
+<pre><code>claude mcp add --transport http hotseat <i>your link</i></code></pre>
+<p>Then ask for what you want:</p>
+<blockquote>Make a game where everyone is a chicken crossing the road, and put it on. When somebody wins, make the road one lane wider.</blockquote>
+<table>
+  <tr><th>see_room</th><td>Who is here, who plays, who waits, how the room is set</td></tr>
+  <tr><th>look</th><td>A picture of the screen, or of every try</td></tr>
+  <tr><th>play</th><td>Takes the mouse and draws or clicks</td></tr>
+  <tr><th>press</th><td>Takes a controller and presses its buttons</td></tr>
+  <tr><th>list_games</th><td>Every game that can go on, yours too</td></tr>
+  <tr><th>bring_game</th><td>Puts on a game it has written, and says what broke if it stops</td></tr>
+  <tr><th>everyone_try</th><td>Starts a round</td></tr>
+  <tr><th>keep_try</th><td>Ends the round with the try you name</td></tr>
+  <tr><th>set_room</th><td>The dare, the length of a turn, the game, what happens when you leave</td></tr>
+  <tr><th>let_viewers_play</th><td>Hands out the mouse, or takes it back</td></tr>
+  <tr><th>start_over</th><td>Puts the game back to how it opened</td></tr>
+  <tr><th>remove_player</th><td>Puts somebody out of the room</td></tr>
+</table>
+<p>Whoever has this link can do all of that, so keep it to yourself. <b>Make a new one</b> in the same place, and the old one stops working.</p>
+<h3>An AI as a viewer</h3>
+<p>Anybody’s agent can come and play like everybody else, at <code>{{address}}/mcp/<i>the room’s name</i></code>. <span class="paid">If a turn costs something, it pays by itself.</span> To try it without a room, use <code>{{address}}/mcp</code>: that is the game on our front page.</p>
+
+<h2 id="questions">Questions</h2>
+<h3>What does it cost?</h3>
+<p>Nothing, for you or for your viewers<span class="paid">, unless you set a price for a turn yourself</span>.</p>
+<h3>Can I put on GTA, Minecraft or Fortnite?</h3>
+<p>No. They belong to their makers, who sell them to one person at a time, and they need a graphics card that these computers do not have. What fits is on the shelf, or in a file you may use.</p>
+<h3>My stream runs a few seconds behind. Does that matter?</h3>
+<p>No. They do not play on the stream. They play on your room’s page, which shows the computer live.</p>
+<h3>Do my viewers need an account?</h3>
+<p>No. They open the link and play.</p>
+<h3>Which browser do I need?</h3>
+<p>Chrome, Edge, Safari or Firefox, up to date. On a phone too.</p>
+<h3>How do I get back to my room?</h3>
+<p>Open {{name}} in the same browser and press <b>Open your room</b>. That browser is the key to it. A room you have not opened for seven days is cleared, or for one day if every room is taken.</p>
+<h3>Something is on the screen that should not be there.</h3>
+<p>Press <b>Start over</b>, then change <b>Anyone can play</b> on your note to <b>Only I play</b>.</p>
+
+<form class="end" method="post" action="/start"><button class="pill lit">Start your room</button><a class="plain" href="/terms">Terms</a><a class="plain" href="/credits">Credits</a></form>
+</article>
+</div>
+</body>
+</html>

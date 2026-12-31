@@ -1,0 +1,11 @@
+.env*
+!.env.example
+node_modules/
+*.log
+guest/out/
+web/dist/
+mixer/mixer
+mixer/bench
+*.blend1
+server/test/.here/
+guest/arcade/.got/
