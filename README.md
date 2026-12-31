@@ -31,7 +31,7 @@
   <img src="docs/pictures/play.webp" alt="They play from their phone. No app, no sign-up. A streamer's desk with Thin Ice on the screen, and the same game on a phone held sideways with a stick and a Dash button" width="100%" />
 </p>
 
-They scan the code on your stream, and their phone turns into the controller. Up to eight play at once. In a game for one, they take turns.
+They scan the code on your stream, and their phone turns into the controller. They play together, and in a game for one they take turns.
 
 ## Everybody gets the same moment
 
@@ -102,7 +102,7 @@ Hotseat gives viewers the controller.
 
 **How it spreads.** Every stream shows a code to scan, and it leads to a page with a button to start a room of your own. A studio's link does the same: it opens a room with the game already on.
 
-**How it grows.** Eight at once is what one machine does today. It is not a limit of the idea: Virtax lets any machine in a cluster start copies of the same moment, so more machines mean more players on it. With 100,000 people watching nobody can look at every try, so there the game keeps the score, and the streamer sees only the best few. That is the plan. So far we have run it on one machine.
+**How it grows.** More players means more machines. Virtax lets any machine in a cluster start copies of the same moment, so a bigger stream needs no other design. With 100,000 people watching nobody can look at every try, so there the game keeps the score, and the streamer sees only the best few. That is the plan. So far we have run it on one machine.
 
 **Where it stands.** It is online and you can use it now. We started on 27 December, so there are no customers yet and nobody has paid us. The prices for studios and sponsors are a plan. The studio's link, the paid turn and the dare are built.
 
@@ -145,7 +145,7 @@ Every room is one small [Virtax](https://docs.virtax.dev) computer: one processo
 **When you press the red button:**
 
 1. The computer is held still, and that instant is kept: memory, disk, the ball in the air.
-2. Up to eight computers start from it. Each gets a network of its own with the way out shut, and we read that back before anybody is let in.
+2. A computer starts from it for each player who jumps in. Each gets a network of its own with the way out shut, and we read that back before anybody is let in.
 3. Each draws three whole pictures first. Then it is handed to a player.
 4. You pick one. It takes the room's place on the same stream, and the others are gone.
 
