@@ -17,7 +17,7 @@ import { gzipSync } from "node:zlib";
 
 const PORT = Number(process.argv[2] ?? 8090);
 const HERE = `127.0.0.1:${PORT}`;
-const there = new URL(process.argv[3] ?? "https://late-mist.boxd.sh");
+const there = new URL(process.argv[3] ?? "https://hotseat.boxd.sh");
 const web = `${import.meta.dirname}/..`;
 const ME = process.env.GUEST === "yes" ? [] : ["cookie"];
 const TYPES: Record<string, string> = { html: "text/html; charset=utf-8", js: "text/javascript", css: "text/css", avif: "image/avif", svg: "image/svg+xml", woff2: "font/woff2", txt: "text/plain", bin: "application/octet-stream" };

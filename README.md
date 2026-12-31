@@ -12,7 +12,7 @@
 <p align="center">
   <a href="https://youtu.be/e2mZUVY2rSw"><strong>Watch the film</strong></a>
   &nbsp;·&nbsp;
-  <a href="https://late-mist.boxd.sh"><strong>Start your room</strong></a>
+  <a href="https://hotseat.boxd.sh"><strong>Start your room</strong></a>
   &nbsp;·&nbsp;
   <a href="#the-business"><strong>The business</strong></a>
   &nbsp;·&nbsp;
@@ -101,6 +101,8 @@ Hotseat gives viewers the controller.
 **What it costs to run.** 10 to 29 cents an hour for the whole machine, up to 65 cents at its busiest. When nobody is there it falls asleep, for 11 cents a day. The next visitor wakes it, and has the game within 6 seconds.
 
 **How it spreads.** Every stream shows a code to scan, and it leads to a page with a button to start a room of your own. A studio's link does the same: it opens a room with the game already on.
+
+**How it grows.** Eight at once is what one machine does today. It is not a limit of the idea: Virtax lets any machine in a cluster start copies of the same moment, so more machines mean more players on it. With 100,000 people watching nobody can look at every try, so there the game keeps the score, and the streamer sees only the best few. That is the plan. So far we have run it on one machine.
 
 **Where it stands.** It is online and you can use it now. We started on 27 December, so there are no customers yet and nobody has paid us. The prices for studios and sponsors are a plan. The studio's link, the paid turn and the dare are built.
 
@@ -198,7 +200,7 @@ We attacked it from inside five computers of a running round, as the game and as
 - **Twitch sign-in and channel points** work against a stand-in we wrote from Twitch's own documents. They need an app registered there.
 - **Not tried on a real phone.** We tried it on an iPhone in Apple's Simulator and in a browser window of that size.
 - **Names in Arabic, Hebrew, Thai and Hindi** show on the page, but in a game they are called Player and a number.
-- **One machine for everybody.** Eight copies at once and two streams at once. We set those limits. Everything at its limit for a whole evening is untested.
+- **One machine for everybody.** Eight copies at once and two streams at once. We set those limits for the machine we have. Everything at its limit for a whole evening is untested.
 
 The pictures of the page and the games are the real thing, with test players of ours. The streamer, the hands and the chat are drawn.
 
@@ -253,7 +255,7 @@ Hotseat is not made or endorsed by Twitch or Virtax.
 
 | Address | What you can do there |
 |---|---|
-| `https://late-mist.boxd.sh/mcp` | Look at the front page's computer and play on it |
+| `https://hotseat.boxd.sh/mcp` | Look at the front page's computer and play on it |
 | `/mcp/<room>` | Come into somebody's room as a viewer |
 | `/mcp/<key>` | Run a room. The streamer copies this link from the robot on their desk |
 
