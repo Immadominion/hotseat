@@ -350,6 +350,8 @@ export class Director {
     const r = s.round;
     let left = HANDS_MAX;
     const mine = (n: number) => (r ? r.places.some((p) => p.who === n) : s.seat.state === "held" && s.seat.who === n);
+    // Where everybody has a finger of their own, the game shows whose is where.
+    const own = (n: number) => !r && !!s.program.with?.includes("mouse") && !!s.pads?.includes(n);
     // Whoever has the mouse comes last, and so on top, and is never the one left out.
     const all = [...this.#hands.values()].sort((a, b) => Number(mine(b.n)) - Number(mine(a.n)));
     const shown: (() => void)[] = [];
@@ -359,7 +361,7 @@ export class Director {
       const place = r?.places.find((x) => x.who === o.n);
       const c = r ? this.#wall[(place?.n ?? 0) - 1] : this.#main;
       const on = follow(o, ease(dt, 45));
-      const want = o.here && c && on && left > 0 && (mine(o.n) || this.#last - o.moved < REST_MS) ? (mine(o.n) ? 1 : 0.6) : 0;
+      const want = o.here && c && on && !own(o.n) && left > 0 && (mine(o.n) || this.#last - o.moved < REST_MS) ? (mine(o.n) ? 1 : 0.6) : 0;
       if (want) left--;
       o.seen += (want - o.seen) * ease(dt, 80);
       if (!c || o.seen < 0.01) continue;

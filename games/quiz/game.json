@@ -1,0 +1,1 @@
+{ "name": "Custard Quiz", "line": "Wrong answers land in the custard", "hint": "Tap the right answer", "kind": "Quiz", "with": ["mouse"], "players": 8, "by": "Hotseat", "licence": "MIT", "front": 1, "colour": "#5a2158", "tags": ["8 together", "Your questions"], "core": "canvas", "file": "game.js" }

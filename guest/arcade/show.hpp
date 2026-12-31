@@ -74,12 +74,16 @@ struct Show {
   /** Two channels at RATE, whatever has come since the last time. */
   virtual void sound(std::vector<int16_t>&) {}
   virtual void pad(int, uint16_t) {}
+  /** Where several play at once, each has a finger of their own on the picture: whose, where, and whether it is down. */
+  virtual void point(int, float, float, bool) {}
   virtual void mouse(float, float) {}
   virtual void button(int, bool) {}
   virtual void wheel(int) {}
   virtual void key(uint32_t, bool) {}
   /** Who holds a controller. The first is also who has the mouse. */
   virtual void who(int, const Who&) {}
+  /** What the streamer asks people to do, in their own words. Nothing, when they have written nothing. */
+  virtual void asks(const std::string&) {}
   /** Has it nothing to do until somebody does something? */
   virtual bool still() { return false; }
   /** Something it has to tell: "trouble" and why it stopped, "win" and who, "score" and whose and how much. */

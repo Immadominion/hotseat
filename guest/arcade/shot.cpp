@@ -1,9 +1,10 @@
 // Looks at a game without a screen, for whoever makes one or puts one on the shelf.
 //   shot CART FOLDER CORES OUT "frame:what ..." frames...
-// what: p<n>=<bits> a controller · m=x,y the pointer · d / u the button down and up · k<sym>=1/0 a key · w<n>=name,rrggbb who is there · l<n> they leave
+// what: p<n>=<bits> a controller · f<n>=x,y,1 their finger, down or not · n=What_it_says the note · m=x,y the pointer · d / u the button down and up · k<sym>=1/0 a key · w<n>=name,rrggbb who is there · l<n> they leave
 // With FILM=from-to every second frame of those goes to the file FILM_TO, as it is (32 bit BGRA, 1280 by 720), for ops/covers.ts.
 // With SOUND_TO=file everything that was heard goes there (16 bit, two channels, 48000 a second).
 // Writes OUT-<frame>.png for every frame asked for, and says how long a step and a picture take.
+#include <algorithm>
 #include <cairo.h>
 #include <cstdio>
 #include <cstdlib>
@@ -53,10 +54,12 @@ int main(int argc, char** argv) {
         unsigned a, b;
         char name[64];
         if (sscanf(c, "p%u=%u", &a, &b) == 2) s->pad(a, b);
+        else if (sscanf(c, "f%u=%f,%f,%u", &a, &x, &y, &b) == 4) s->point(a, x, y, b);
         else if (sscanf(c, "m=%f,%f", &x, &y) == 2) s->mouse(x, y);
         else if (*c == 'd' || *c == 'u') s->button(1, *c == 'd');
         else if (sscanf(c, "k%u=%u", &a, &b) == 2) s->key(a, b);
         else if (sscanf(c, "w%u=%63[^,],%x", &a, name, &b) == 3) s->who(a, {name, b, true});
+        else if (!strncmp(c, "n=", 2)) { std::string t = c + 2; std::replace(t.begin(), t.end(), '_', ' '), s->asks(t); }
         else if (sscanf(c, "l%u", &a) == 1) s->who(a, {});
       }
     double t = now();

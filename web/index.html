@@ -24,11 +24,11 @@
   <a class="name" href="/"><svg class="mark" viewBox="0 0 100 100" aria-hidden="true"><path d="M9.5 8.5h17l8 41h31c12 0 20 8 20 20v22h-18V73c0-3-2-5-5-5H42v23.5H24V68z" fill="currentColor" stroke="currentColor" stroke-width="5" stroke-linejoin="round"/><circle cx="57.5" cy="24" r="19" fill="#ff5136"/></svg>{{name}}</a>
   <p id="round" role="status" hidden></p>
   <p id="who" role="status" hidden><i></i><span id="whose"></span><span id="queue"></span></p>
-  <nav id="links"><button class="word" id="games_">Games</button><a href="/docs">Docs</a><a id="mine" href="/" hidden></a><form id="account" method="post" action="/twitch/out" hidden><button class="word">Sign out</button></form></nav>
+  <nav id="links"><button class="word" id="games_">Activities</button><a href="/docs">Docs</a><a id="mine" href="/" hidden></a><form id="account" method="post" action="/twitch/out" hidden><button class="word">Sign out</button></form></nav>
 </header>
 <div id="top">
-<h1 id="head"><span>Let your viewers</span> <span>play on your stream.</span></h1>
-<p id="sub">They join from their own phone or laptop, one at a time or all at once. You keep the best try, and they stay for the next one.</p>
+<h1 id="head"><span>Let your viewers</span> <span>control your stream.</span></h1>
+<p id="sub">They play, answer your quiz, draw on your screen or try a sponsor’s challenge, from their own phone.</p>
 </div>
 <div id="cast" hidden></div>
 <a id="terms" href="/terms">Terms</a>
@@ -48,7 +48,7 @@
   <i id="dark"><i id="lamp"></i></i>
   <i id="strip"><b></b></i>
   <video id="self" muted playsinline hidden></video>
-  <button class="thing" id="t-games"><i></i><span>Pick a game</span></button>
+  <button class="thing" id="t-games"><i></i><span>Pick an activity</span></button>
   <button class="thing" id="t-invite"><i></i><canvas id="qr" width="1" height="1"></canvas><span>Get your viewers in</span></button>
   <button class="thing" id="t-rules"><i></i><b id="written"></b><u></u><span>Set a challenge</span></button>
   <button class="thing" id="t-everyone"><i></i><span>Everyone try</span></button>
@@ -91,8 +91,8 @@
   <p id="face"><button id="cam" class="word">Camera</button><button id="mic" class="word">Microphone</button></p>
 </section>
 <div id="choice" role="dialog" aria-label="Others used it while you were away" hidden><p>Your viewers kept playing while you were away.</p><button id="keepit" class="pill lit">Keep it</button><button id="putback" class="pill">Put mine back</button></div>
-<section id="shelf" role="dialog" aria-label="Games" hidden>
-  <h2>Pick a game</h2>
+<section id="shelf" role="dialog" aria-label="Activities" hidden>
+  <h2>Pick an activity</h2>
   <button id="shut" aria-label="Close"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="m1 1 8 8m0-8-8 8"/></svg></button>
   <div id="tapes"></div>
 </section>

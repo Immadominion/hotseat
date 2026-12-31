@@ -53,7 +53,7 @@ const GROUPS: [string, (g: Game) => boolean][] = [
   ["One at a time", (g) => g.players < 2 && g.front !== undefined],
   ["Free classics", (g) => g.players < 2 && g.front === undefined],
 ];
-export const PROMPT = (at: string) => `Make me a small game that my viewers can play on my stream. Read ${at}/making first: it says how a game has to be built, in one JavaScript file. Then ask me one question: what should it be about?`;
+export const PROMPT = (at: string) => `Make me something small that my viewers can do together on my stream, such as a game, a vote or a toy. Read ${at}/making first: it says how it has to be built, in one JavaScript file. Then ask me one question: what should it be about?`;
 
 export class Shelf {
   readonly #root: HTMLElement;
@@ -80,7 +80,7 @@ export class Shelf {
     root.addEventListener("click", (e) => e.target === root && this.close());
     root.addEventListener("keydown", (e) => {
       const way = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
-      if (!way || (e.target as Element).closest("input")) return;
+      if (!way || (e.target as Element).closest("input, textarea, select")) return;
       e.preventDefault();
       const all = [...this.#row.querySelectorAll<HTMLElement>(".tape")];
       const next = all[all.findIndex((t) => t.dataset.id === this.#open) + way];
@@ -224,7 +224,38 @@ export class Shelf {
     go.onclick = put;
     film.onclick = () => !on && put();
     t.append(back, el("div", { className: "front" }, film, el("div", { className: "words" }, el("h2", { textContent: g.name }), el("p", { textContent: g.line || "Yours." }), own ? this.#owned(g) : small, go)));
+    if (g.id === "quiz" && this.#h.own()) {
+      const ask = el("button", { className: "word", textContent: "Ask your own questions" });
+      ask.onclick = () => this.#write(t);
+      go.after(ask);
+      if (this.#writing) this.#write(t);
+    }
     return t;
+  }
+  #writing = false;
+
+  /** Questions of one's own, written where the game stood. What was written is still there the next time. */
+  #write(t: HTMLElement): void {
+    this.#writing = true;
+    const kept = (k: string) => localStorage.getItem(`quiz.${k}`) ?? "";
+    const name = el("input", { type: "text", maxLength: 40, placeholder: "How well do you know me?", value: kept("name"), ariaLabel: "What the quiz is called", autocomplete: "off" });
+    const text = el("textarea", { placeholder: "Where did I grow up?\nBy the sea\nIn the mountains\nIn a big city\n\nWhat was my first game?\n...", value: kept("text"), ariaLabel: "Your questions", spellcheck: true });
+    name.oninput = () => localStorage.setItem("quiz.name", name.value);
+    text.oninput = () => localStorage.setItem("quiz.text", text.value);
+    const go = el("button", { className: "go", textContent: "Put it on" });
+    go.onclick = async () => {
+      if (!text.value.trim()) return text.focus();
+      go.disabled = true;
+      const on = await this.bring(new File([text.value], `${name.value.trim() || "My quiz"}.txt`), name.value.trim() || undefined);
+      go.disabled = false;
+      if (on) this.#writing = false;
+    };
+    const back = el("button", { className: "word", textContent: "Back to the quiz" });
+    back.onclick = () => ((this.#writing = false), this.#draw());
+    t.querySelector(".front")!.replaceChildren(el("div", { className: "words write" },
+      el("h2", { textContent: "Your questions" }),
+      el("small", { textContent: "The right answer goes first, then up to three wrong ones. We shuffle them. Leave an empty line before the next question." }),
+      name, text, el("p", {}, go, back)));
   }
   #hover = 0;
 
@@ -261,7 +292,7 @@ export class Shelf {
     back.onclick = () => this.#pull("bring");
     back.onpointerenter = (e) => e.pointerType === "mouse" && (this.#hover = window.setTimeout(() => this.#pull("bring"), 90));
     back.onpointerleave = () => clearTimeout(this.#hover);
-    const file = el("input", { type: "file", hidden: true, accept: ".html,.htm,.js,.gb,.gbc,.gba,.nes,.sfc,.smc,.md,.gen,.tic,.wasm,.wad,.zip" });
+    const file = el("input", { type: "file", hidden: true, accept: ".html,.htm,.js,.gb,.gbc,.gba,.nes,.sfc,.smc,.md,.gen,.tic,.wasm,.wad,.zip,.txt" });
     file.onchange = () => file.files?.[0] && void this.bring(file.files[0]);
     const choose = el("button", { className: "go", textContent: "Choose a file" });
     choose.onclick = () => file.click();
@@ -271,23 +302,24 @@ export class Shelf {
       back,
       el("div", { className: "front" },
         el("div", { className: "words" },
-          el("h2", { textContent: "Put your own game on" }),
-          el("p", { textContent: "Drop a file anywhere on this page. A web game, a cartridge, a Doom level, a DOS game." }),
-          el("small", { textContent: "One file, up to 40 MB: .html, .js, .gb, .gba, .nes, .sfc, .md, .tic, .wasm, .wad or .zip. Only bring games you have the right to use." }),
+          el("h2", { textContent: "Bring your own" }),
+          el("p", { textContent: "Drop a file anywhere on this page. Something you built for the web, questions for a quiz, a game cartridge, a Doom level, a DOS game." }),
+          el("small", { textContent: "One file, up to 40 MB: .html, .js, .txt, .gb, .gba, .nes, .sfc, .md, .tic, .wasm, .wad or .zip. Only bring what you have the right to use." }),
           choose, file,
-          el("p", { className: "or" }, "No game yet? Any AI can make one in a few minutes. ", ask),
+          el("p", { className: "or" }, "Nothing yet? Any AI can make one in a few minutes. ", ask),
         )));
     return t;
   }
 
-  async bring(f: File): Promise<void> {
-    this.#h.told(`Bringing in ${f.name}`);
-    const said = await fetch("/games", { method: "POST", headers: { "x-name": encodeURIComponent(f.name), "content-type": "application/octet-stream" }, body: f })
+  async bring(f: File, name?: string): Promise<boolean> {
+    this.#h.told(`Bringing in ${name ?? f.name}`);
+    const said = await fetch("/games", { method: "POST", headers: { "x-name": encodeURIComponent(f.name), "content-type": "application/octet-stream", ...(name ? { "x-called": encodeURIComponent(name) } : {}) }, body: f })
       .then((r) => r.json() as Promise<{ game?: Game; why?: string }>)
       .catch(() => ({ why: "That did not get through. Try again in a moment." }) as { game?: Game; why?: string });
-    if (!said.game) return this.#h.told(said.why ?? "That did not work. Try again in a moment.");
+    if (!said.game) return this.#h.told(said.why ?? "That did not work. Try again in a moment."), false;
     await this.load();
     const at = this.#row.querySelector(".tape.pulled .front")?.getBoundingClientRect() ?? new DOMRect(innerWidth / 2 - 80, innerHeight / 2 - 45, 160, 90);
     this.#h.pick(said.game, at, "");
+    return true;
   }
 }

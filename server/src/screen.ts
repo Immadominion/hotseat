@@ -242,6 +242,11 @@ export class Screen extends EventEmitter<Events> {
     this.send(TO_SEAT.who, Buffer.concat([Buffer.of(port), handTo(colour, here, name)]));
   }
 
+  /** What the streamer has written on the note. A game may show it. */
+  note(text: string): void {
+    this.send(TO_SEAT.note, Buffer.from(text));
+  }
+
   /** Which sizes to draw. Nobody watching a size means nobody pays for it. */
   layers(full: boolean, small: boolean): void {
     const m = (full ? 1 : 0) | (small ? 2 : 0);

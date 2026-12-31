@@ -193,3 +193,14 @@ When everybody tries at once, your own copy keeps the top, the others are a stri
 
 **A phone held sideways is all game.** The picture takes the whole height and the thumbs get the dark at both sides, where there is nothing to cover. Done is in
 the corner, away from both of them.
+
+**It is sold as control, not as games.** A streamer has more reasons to hand over the screen than a match: a question, a drawing, a sponsor's challenge, a
+subscriber who goes first, something they built. So the headline says “control your stream”, the shelf holds activities, and two of them are not games.
+
+**A quiz needs no code.** The questions are typed into the tape, dropped as a text file, or written by an assistant. The right answer goes first, because
+that is how people write them down; the quiz shuffles. A mistake is answered with the number of the question it is in.
+
+**Everybody has a finger of their own.** The quiz and the drawing board are pointed at, by several people at once, so each place has its own pointer. What a
+streamer writes on the note reaches the program too: the drawing board makes it the thing to draw.
+
+**In the quiz the names stand beside each other and below, never over the clock.** The clock is the one thing everybody looks at.

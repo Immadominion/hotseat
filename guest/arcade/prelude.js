@@ -281,7 +281,7 @@
   // ---- hands ----
   /** Everybody who is playing: who they are, what they hold down, and what they have just pressed. The first also has the mouse. */
   const BITS = { up: 1, down: 2, left: 4, right: 8, a: 16, b: 32, x_: 64, y_: 128, start: 1024 };
-  const people = Array.from({ length: 8 }, (_, n) => ({ n, name: "", color: "#6466ed", here: n === 0, bits: 0, was: 0, up: false, down: false, left: false, right: false, a: false, b: false, hit: {} }));
+  const people = Array.from({ length: 8 }, (_, n) => ({ n, name: "", color: "#6466ed", here: n === 0, bits: 0, was: 0, x: W / 2, y: H / 2, touch: false, trail: [], up: false, down: false, left: false, right: false, a: false, b: false, hit: {} }));
   const heard = {};
   G.hotseat = {
     width: W, height: H, players: people,
@@ -290,7 +290,9 @@
     get ctx() { return this.canvas.getContext("2d"); },
     /** Who is here right now. */
     get here() { return people.filter((p) => p.here); },
-    /** "join" and "leave", with the player. */
+    /** What the streamer has written on the note: what they ask people to do, in their own words. "" when they have written nothing. */
+    note: "",
+    /** "join" and "leave", with the player, and "note", with what it says now. */
     on(what, f) { (heard[what] ||= []).push(f); },
     /** Somebody has won, or has so many points. The room keeps the score. */
     win: (p) => N.news("win", String(typeof p === "object" ? p.n : p ?? 0)),
@@ -331,9 +333,20 @@
       const change = p.bits ^ bits; p.bits = bits;
       if (n === 0) for (const [b, sym] of TYPES) if (change & b) run(key, sym, !!(bits & b));
     },
+    /** A finger or a mouse of their own. `trail` is every place it has been since the last frame, so that a line drawn with it is a line. */
+    point(n, x, y, on) {
+      const p = people[n]; if (!p) return;
+      if (on && !p.touch) p.hit.touch = true;
+      p.touch = on; p.x = x; p.y = y;
+      if (p.trail.length < 64) p.trail.push({ x, y, touch: on }); else p.trail[63] = { x, y, touch: on };
+      // What knows only one mouse gets the first one's.
+      if (n === 0) { this.mouse(x, y); if (on !== !!(held & 1)) this.button(1, on); }
+    },
+    note(text) { if (G.hotseat.note === text) return; G.hotseat.note = text; for (const f of heard.note || []) run(f, text); },
     who(n, name, color, here) {
       const p = people[n]; if (!p) return;
       const was = p.here, other = p.name !== name; p.name = name; p.color = color; p.here = here;
+      if (!here || other) (p.touch = false), (p.trail = []);
       if (was && (!here || other)) for (const f of heard.leave || []) run(f, p);
       if (here && (!was || other)) for (const f of heard.join || []) run(f, p);
     },
@@ -342,7 +355,7 @@
       for (const [i, t] of [...timers]) if (t.at <= now && timers.has(i)) { t.every ? (t.at = Math.max(t.at + t.every, now)) : timers.delete(i); run(typeof t.f === "function" ? t.f : () => (0, eval)(String(t.f)), ...t.a); }
       const due = [...frames]; frames.clear();
       for (const [, f] of due) run(f, now);
-      for (const p of people) p.hit = {};
+      for (const p of people) (p.hit = {}), p.trail.length && (p.trail = []);
     },
     front: () => front().__s,
     /** What the page would have had in it by the time the game starts. */

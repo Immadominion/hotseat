@@ -160,8 +160,8 @@ function fill(page: string, room: string | undefined): string {
   const goal = owner && store.room(owner.id)?.goal;
   const says: Record<string, string> = {
     name: config.name, twitch: twitch ? "yes" : "", room: room ? "yes" : "", address: config.address, pay: config.pay ? "yes" : "", contact: config.contact,
-    title: owner ? goal || `Come and play with ${owner.name}` : "Let your viewers play on your stream",
-    line: owner ? `${goal ? `You are invited to ${owner.name}’s stream. ` : ""}Open it on your phone or laptop and play. No account needed.` : "They join from their own phone or laptop, one at a time or all at once. You keep the best try.",
+    title: owner ? goal || `Come and play with ${owner.name}` : "Let your viewers control your stream",
+    line: owner ? `${goal ? `You are invited to ${owner.name}’s stream. ` : ""}Open it on your phone or laptop and play. No account needed.` : "They play with you, answer your quiz, draw on your screen or take on your sponsor’s challenge, live from their own phone. No app, no sign-up.",
   };
   return page.replace(/\{\{(\w+)\}\}/g, (mark, k: string) => RAW[k] ?? (k in says ? plainly(says[k]!) : mark));
 }
@@ -336,7 +336,8 @@ async function games(req: IncomingMessage, res: ServerResponse, url: URL, path: 
         parts.push(b);
       }
       await cloud.roomy();
-      return say(200, { game: shown(bag.add(who.id, name, Buffer.concat(parts))) });
+      const called = decodeURIComponent(String(req.headers["x-called"] ?? "")).slice(0, 200);
+      return say(200, { game: shown(bag.add(who.id, name, Buffer.concat(parts), called ? { name: called } : {})) });
     }
     if (req.method === "DELETE") return say(bag.remove(who.id, id) ? 200 : 404, {});
     if (req.method === "PATCH") {

@@ -20,6 +20,8 @@
 //      10 game    u8 part: 0 its words, 3 the name of a file, 1 more of that file, 2 play it
 //      11 pad     u32 seq, u8 which, u16 what is held on it (show.hpp)
 //      12 who     u8 which, u32 0xrrggbb, name   (who has that controller)
+//      13 point   u32 seq, u8 which, u8 down, u16 x, u16 y   (a finger or a mouse of their own, where several play at once)
+//      14 note    text                          (what the streamer has written on the note: what they ask people to do)
 #pragma once
 #include <opus.h>
 #include <sys/socket.h>

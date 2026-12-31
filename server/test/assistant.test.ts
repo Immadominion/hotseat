@@ -43,7 +43,7 @@ test("both ages of the protocol are spoken at one address", { timeout: 30_000 },
     assert.deepEqual([note.status, note.body], [202, undefined]);
     const old = await d.send({ jsonrpc: "2.0", id: "a", method: "tools/list" });
     assert.equal(old.body.id, "a");
-    assert.equal(old.body.result.tools.length, 12);
+    assert.equal(old.body.result.tools.length, 13);
     assert.equal(old.body.result.ttlMs, undefined);
 
     const found = await d.ask("server/discover");
@@ -116,6 +116,14 @@ test("a room's key opens that room and no other, and another key ends it", { tim
     assert.equal(ada.about().goal, "Beat my drawing");
     assert.equal(ben.room.state().turn, 60_000);
     assert.ok(!set.text.includes(first), "the key is never said back");
+
+    // It writes the questions of a quiz, and hears which one is no good.
+    const asks = [{ question: "Where did I grow up?", right: "By the sea", wrong: ["In a city", "On a farm"] }];
+    const made = await d.call("make_quiz", { name: "Know me?", questions: asks, put_on: false }, first);
+    assert.ok(!made.wrong && /Know me\? is on the shelf/.test(made.text), made.text);
+    assert.deepEqual(ada.games.map((g) => [g.name, g.players, g.with]), [["Know me?", 8, ["mouse"]]]);
+    const bad = await d.call("make_quiz", { name: "x", questions: [...asks, { question: "And?", right: "Yes", wrong: ["yes"] }], put_on: false }, first);
+    assert.ok(bad.wrong && /Question 2, "And\?", has the same answer twice/.test(bad.text), bad.text);
 
     // It sees whoever is there, puts one of them out, and keeps the others from the mouse.
     ada.join(page(), "fan", undefined, "1.1.1.1");

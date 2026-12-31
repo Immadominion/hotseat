@@ -52,11 +52,20 @@ moved. It now keeps fewer copies of a picture and its encoder fewer planes, and 
 | A visitor's line goes dead without a word | the mouse is free again after 13.0 s | same |
 | A computer stops answering, or is gone for good | noticed after 4.1 s; replaced after 13.2 s | same |
 
+# The quiz and the drawing board, 31 December, on hotseat.boxd.sh
+
+| What | Result | How |
+|---|---|---|
+| A press on the drawing board shows in the picture, one person | 31 ms p50 of 416, measured beside the server. From our own Mac that morning 473 ms; connecting to the server alone took about 320 ms there | a pretend viewer |
+| Eight draw at once | eight strokes at once, and the photo of it at the end | pretend viewers, and seen in Chrome |
+| Questions typed on the page, dropped as a text file, or written by an AI over MCP | all three were on within seconds | seen in Chrome |
+| Everyone try after the new disk | eight copies, a person in each | seen in Chrome, seven pretend viewers |
+
 # On our own computers, 30 December
 
 | What | Result | How |
 |---|---|---|
-| The tests | 95 of 95, again on 31 December after the last change. On the 30th the first 93 three times in a row with that Mac at a load of 600. Before that five of them had failed once or twice there. Four measured by the clock and now wait for the thing itself; one had found a real fault, the last line of this table | `npm test` in five parts |
+| The tests | 98 of 98 on 31 December after the last change. On the 30th the first 93 three times in a row with that Mac at a load of 600. Before that five of them had failed once or twice there. Four measured by the clock and now wait for the thing itself; one had found a real fault, the last line of this table | `npm test` in five parts |
 | Every game on the shelf: starts, draws, makes sound, is played, wins or ends | 16 of 16 draw and are played. 15 make a sound; Attack on Voxelburg made none in the time we listened | `shot`, `covers.ts`, and looked at |
 | One picture of ours, on that Mac | Thin Ice 4.9 ms, Wet Paint 4.1 to 5.6, Night Shift 7.3 to 8.9, Penalty 5.3 to 6.1, The Claw 3.5 to 4.8, the others 2.2 to 3.1 | `look.sh` |
 | Eight people in one game | eight colours, never two alike, however many others are in the room | `pads.test.ts` |
@@ -231,6 +240,7 @@ Taken from the bill, not from a price list, for the machine it runs on (8 proces
 
 ## Not checked, and why
 
+- **The questions of the quiz by a second person.** We checked its 74 facts ourselves.
 - **A stream from the cloud with this version.** The first one ran there for 30 minutes; this one has only gone from our Mac to a receiver of our own.
 - **Real channels.** X, YouTube, Twitch and Kick have not had a picture from us.
 - **Real money.** Only test dollars, and a stand-in for the service that checks and moves them.

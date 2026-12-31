@@ -13,6 +13,7 @@ struct Player {
   std::unique_ptr<Show> show;
   std::deque<uint16_t> pads[PADS];
   Who seats[PADS];
+  std::string note;
   std::vector<int16_t> heard;
   std::vector<std::pair<std::string, std::string>> news;
   double owed = 0, last = 0;
@@ -31,6 +32,7 @@ struct Player {
       why = e.what();
     }
     if (!show) return void(news.push_back({"trouble", why}));
+    if (!note.empty()) show->asks(note);
     for (int i = 0; i < PADS; i++) if (seats[i].here || !seats[i].name.empty()) show->who(i, seats[i]);
     news.push_back({"on", cart.get("id")});
   }
@@ -38,6 +40,10 @@ struct Player {
     if (n < 0 || n >= PADS) return;
     seats[n] = w;
     if (show) show->who(n, w);
+  }
+  void asks(std::string s) {
+    note = std::move(s);
+    if (show) show->asks(note);
   }
   void pad(int n, uint16_t bits) {
     if (n < 0 || n >= PADS) return;

@@ -28,7 +28,7 @@ struct Play {
   }
 
   void told(uint8_t type, const uint8_t* p, uint32_t m, double t) {
-    if ((type >= 1 && type <= 4) || type == 11) {
+    if ((type >= 1 && type <= 4) || type == 11 || type == 13) {
       if (m < 6) return;
       memcpy(&seq, p, 4), p += 4, m -= 4;
     }
@@ -38,8 +38,10 @@ struct Play {
     else if (type == 9 && m >= 4) memcpy(&v, p, 4), g.who(0, {std::string((const char*)p + 4, m - 4), v & 0xffffff, !(v >> 31)});
     else if (type == 12 && m >= 5) memcpy(&v, p + 1, 4), g.who(p[0], {std::string((const char*)p + 5, m - 5), v & 0xffffff, !(v >> 31)});
     else if (type == 11 && m >= 3) memcpy(&x, p + 1, 2), g.pad(p[0], x);
+    else if (type == 14) g.asks(std::string((const char*)p, m)), warm = 3;
     else if (type == 5) letGo(), warm = 3;
     else if (!g.show) return;
+    else if (type == 13 && m >= 6) memcpy(&x, p + 2, 2), memcpy(&y, p + 4, 2), point(p[0], {x / 65535.f, y / 65535.f, p[1] != 0});
     else if (type == 1 && m >= 4) memcpy(&x, p, 2), memcpy(&y, p + 2, 2), g.show->mouse(x / 65535.f, y / 65535.f);
     else if (type == 2) g.show->button(p[0], p[1]), down[p[0] & 3] = p[1];
     else if (type == 3) g.show->wheel((int8_t)p[1]);
@@ -48,9 +50,14 @@ struct Play {
   void letGo() {
     g.letGo();
     if (g.show) for (int b = 1; b < 4; b++) if (down[b]) g.show->button(b, false), down[b] = false;
+    for (int n = 0; n < PADS; n++) if (at[n].down) point(n, {at[n].x, at[n].y, false});
   }
 
  private:
+  struct Finger { float x, y; bool down; } at[PADS]{};
+  void point(int n, Finger f) {
+    if (n < PADS && g.show) at[n] = f, g.show->point(n, f.x, f.y, f.down);
+  }
   std::string cart, before;
   std::vector<std::string> given;
   FILE* file = nullptr;

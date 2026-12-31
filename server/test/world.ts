@@ -68,6 +68,6 @@ export async function world(computers: number, signIn = true, pay?: Pay) {
   const until = async (what: string, f: () => boolean, ms = 9_000) => {
     for (const end = Date.now() + ms; !f(); await wait(20)) assert.ok(Date.now() < end, `waited for: ${what}\n${log.join("\n")}`);
   };
-  return { dens, streamer, rooms, store, bag, answers, log, forgotten, until, stick: (k: number) => (stuck = k), stop: async () => (await dens.close(), good.stop()) };
+  return { dens, streamer, rooms, store, bag, answers, log, forgotten, sent: good.sent, until, stick: (k: number) => (stuck = k), stop: async () => (await dens.close(), good.stop()) };
 }
 export const pay = (id: string, owner: string, person: string): Redeemed => ({ id, owner, person, name: `n${person}`, reward: "reward", source: "points", at: Date.now() });

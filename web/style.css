@@ -300,6 +300,12 @@ body[data-cheer] .hand:not([data-doing=gone]) { --up: .74; }
 .words .or .word { color: var(--ink); font-size: 16px; }
 .owned { display: flex !important; flex-wrap: wrap; align-items: center; gap: 4px 18px; }
 .owned select { font: 500 14px/1 Flex, system-ui, sans-serif; color: var(--ink); background: #2c2a3a; border: 0; border-radius: 99px; padding: 8px 12px; }
+.words .go + .word { margin-left: 18px; }
+.write { display: flex; flex-direction: column; height: 100%; box-sizing: border-box; }
+.write :is(input, textarea) { margin-top: 14px; padding: 13px 16px; border: 0; border-radius: 12px; font: 500 16px/1.45 Flex, system-ui, sans-serif; color: var(--ink); background: #2c2a3a; resize: none; }
+.write :is(input, textarea)::placeholder { color: rgb(246 242 252 / .42); }
+.write textarea { flex: 1; min-height: 190px; margin-top: 8px; }
+.write > p { margin: 0; }
 .blank { flex: 1 0 56px; max-width: 104px; margin-top: 26px; background: none; box-shadow: inset 0 0 0 2px rgb(246 242 252 / .34); --ink_: #f6f2fc; }
 .blank .back { background: none; }
 .blank.pulled { flex: 1 0 calc(56px + var(--open)); max-width: calc(104px + var(--open)); }
@@ -356,6 +362,7 @@ body[data-view=wall] #pad { bottom: 16px; height: calc(min(43vw, 190px) + 8px); 
 #cast .line b { font-weight: 500; font-variant-numeric: tabular-nums; }
 #cast .line b:not(:empty) { padding: 0 .4em; }
 #cast canvas { box-sizing: border-box; background: #f6f2fc; image-rendering: pixelated; }
+body[data-shelf] #said { z-index: 8; bottom: 22px; }
 body[data-cast] :is(#dock, #terms, #sub, #said, .name, #links, #who, #over ~ header) { display: none; }
 body[data-cast]:not([data-gone]) #top { display: none; }
 body[data-cast] #hands { left: calc(50% - 920px); right: calc(50% - 550px); }

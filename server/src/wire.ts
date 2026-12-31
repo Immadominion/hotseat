@@ -2,7 +2,7 @@
  *  a picture is passed on without being touched, and an input is passed on after we check who sent it. */
 
 export const FROM_SEAT = { hello: 1, video: 2, sound: 3, pong: 4, news: 5 } as const;
-export const TO_SEAT = { move: 1, button: 2, wheel: 3, key: 4, letgo: 5, refresh: 6, layers: 7, ping: 8, hand: 9, game: 10, pad: 11, who: 12 } as const;
+export const TO_SEAT = { move: 1, button: 2, wheel: 3, key: 4, letgo: 5, refresh: 6, layers: 7, ping: 8, hand: 9, game: 10, pad: 11, who: 12, point: 13, note: 14 } as const;
 /** A game comes in parts: what it is, the name of a file, the bytes of that file, and go. */
 export const PART = { words: 0, bytes: 1, go: 2, file: 3 } as const;
 
@@ -24,14 +24,14 @@ export function toSeat(type: number, payload?: Uint8Array): Buffer {
 }
 
 /** A name as a computer is given it: at most 25 whole characters in 100 bytes, and nothing in it that is not a letter to look at. */
-export function shortName(name: string): string {
+export function shortName(name: string, most = 25): string {
   let out = "";
-  let left = 100;
+  let left = most * 4;
   let n = 0;
   const plain = name.slice(0, 1000).normalize("NFC").replace(/\s+/gu, " ").replace(/[\p{C}\p{Zl}\p{Zp}]/gu, "").trim();
   for (const { segment } of new Intl.Segmenter("en").segment(plain)) {
     left -= Buffer.byteLength(segment);
-    if (++n > 25 || left < 0) break;
+    if (++n > most || left < 0) break;
     out += segment;
   }
   return out.trim();

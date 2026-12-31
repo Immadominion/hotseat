@@ -10,6 +10,7 @@ import { wait } from "./person.ts";
 export async function seat() {
   const lines = new Set<Socket>();
   const buttons: string[] = [];
+  const sent: { type: number; body: Buffer }[] = [];
   const server = createServer((s) => {
     lines.add(s);
     s.on("error", () => {});
@@ -18,13 +19,14 @@ export async function seat() {
     const cut = new Cutter();
     s.on("data", (d) => {
       for (const m of cut.feed(d)) {
+        sent.push({ type: m.type, body: Buffer.from(m.body) });
         if (m.type === TO_SEAT.layers && m.body[0]) s.write(toSeat(FROM_SEAT.video, Buffer.concat([Buffer.from([1, 1]), Buffer.alloc(16)])));
         if (m.type === TO_SEAT.button) buttons.push(m.body[5] ? "down" : "up");
       }
     });
   }).listen(0, "127.0.0.1");
   await new Promise((ok) => server.once("listening", ok));
-  return { port: (server.address() as AddressInfo).port, buttons, lines, stop: () => (lines.forEach((s) => s.destroy()), server.close()) };
+  return { port: (server.address() as AddressInfo).port, buttons, sent, lines, stop: () => (lines.forEach((s) => s.destroy()), server.close()) };
 }
 /** Picks up and says nothing, as a copy without its network does. */
 async function dead() {

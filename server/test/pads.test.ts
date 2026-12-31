@@ -3,6 +3,8 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { kind, says } from "../src/own.ts";
 import { Pads } from "../src/pads.ts";
+import { quiz, read } from "../src/quiz.ts";
+import { TO_SEAT } from "../src/wire.ts";
 import type { Ticket } from "../src/turns.ts";
 import { wait } from "./person.ts";
 import { page, said, world } from "./world.ts";
@@ -144,6 +146,72 @@ test("a room goes from a game for one to a game for eight and back, and nobody l
     assert.equal(s.pads, undefined);
     await d.room.everyone(d.id);
     assert.ok(d.room.state().round, "copies are for games for one");
+  } finally {
+    await w.stop();
+  }
+});
+
+test("where a game takes a mouse from everybody, each has a finger of their own, and nobody has another's", { timeout: 30_000 }, async () => {
+  const w = await world(1);
+  try {
+    const d = await w.streamer("her");
+    d.join(page(), d.id, "Her", "");
+    d.do({ t: "stays", on: true });
+    await w.until("awake", () => d.room.state().up);
+    d.join(page(), "a", "Ann", "1"), d.join(page(), "b", "Ben", "2"), d.join(page(), "c", "Cy", "3");
+    const g = d.bring("draw.js", Buffer.from("/* @name Draw\n @players 8\n @controls mouse */"));
+    d.do({ t: "run", to: g.id });
+    await w.until("the new game", () => d.room.state().program.key === g.id && d.room.state().up);
+    d.do({ t: "goal", to: "Draw my cat" });
+    await w.until("the note", () => w.sent.some((m) => m.type === TO_SEAT.note && String(m.body) === "Draw my cat"));
+    d.room.ask("a"), d.room.ask("b");
+    const [a, b] = [d.room.pads.port("a"), d.room.pads.port("b")];
+    assert.ok(a >= 0 && b >= 0 && a !== b);
+    w.sent.length = 0;
+    const move = (x: number, y: number) => { const m = Buffer.alloc(9); return (m[0] = TO_SEAT.move), m.writeUInt32LE(7, 1), m.writeUInt16LE(x, 5), m.writeUInt16LE(y, 7), m; };
+    const press = (on: boolean) => Buffer.from([TO_SEAT.button, 7, 0, 0, 0, 1, on ? 1 : 0]);
+    d.room.input("a", move(100, 200)), d.room.input("a", press(true)), d.room.input("a", move(300, 400)), d.room.input("a", press(false));
+    d.room.input("b", move(5, 6));
+    d.room.input("c", move(9, 9)), d.room.input("c", press(true)); // has no place yet
+    const got = () => w.sent.filter((m) => m.type === TO_SEAT.point).map((m) => [m.body[4], m.body[5], m.body.readUInt16LE(6), m.body.readUInt16LE(8)]);
+    await w.until("what they did", () => got().length >= 5);
+    await wait(80);
+    assert.deepEqual(got(), [[a, 0, 100, 200], [a, 1, 100, 200], [a, 1, 300, 400], [a, 0, 300, 400], [b, 0, 5, 6]]);
+    assert.ok(!w.sent.some((m) => m.type === TO_SEAT.move || m.type === TO_SEAT.button), "there is no mouse that everybody shares");
+  } finally {
+    await w.stop();
+  }
+});
+
+test("questions written down in plain text become a quiz, and what is wrong with them is said", async () => {
+  const two = [["Where did I grow up?", "By the sea", "In a city"], ["Coffee?", "Never", "Always", "Mornings"]];
+  assert.deepEqual(read("How well do you know me?\r\n\r\n1. Where did I grow up?\r\nBy the sea\r\nIn a city\r\n\r\n\r\nCoffee?\n- Always\n* Never\n- Mornings\n").asks, [two[0], ["Coffee?", "Never", "Always", "Mornings"]]);
+  assert.equal(read("How well do you know me?\n\nA?\nb\nc").name, "How well do you know me?");
+  assert.equal(read("A?\nb\nc").name, undefined);
+  assert.deepEqual(read("How much is it?\nB) 1.5\n* c) 2").asks, [["How much is it?", "2", "1.5"]], "a number is no number of a line");
+  assert.throws(() => read("  \n\n"), /no question/);
+  assert.throws(() => read("A?\nb\nc\n\nOnly this?\nyes"), /Question 2, "Only this\?", needs a right answer/);
+  assert.throws(() => read("A?\nb\nB"), /same answer twice/);
+  assert.throws(() => read("A?\n1\n2\n3\n4\n5"), /more than four/);
+  assert.throws(() => read(Array(31).fill("A?\nb\nc").join("\n\n")), /31 questions/);
+  // A name cannot move the questions to another place, and nothing in them ends a comment.
+  const moved = String(quiz('"use strict";', [["*/ alert(1) /*?", "yes", "no"]]));
+  assert.ok(moved.indexOf("globalThis.QUIZ") > moved.indexOf("*/") && !moved.includes("*/ alert"));
+  new Function(moved);
+  const code = String(quiz("Mine */ alert(1) /*", [["</script>\u2028?", "`${1}`", "$&"]]));
+  assert.ok(!code.includes("</script>") && !code.slice(0, 200).includes("Mine */"));
+  const { QUIZ } = globalThis as { QUIZ?: unknown };
+  assert.equal(QUIZ, undefined);
+  assert.deepEqual(JSON.parse(/globalThis\.QUIZ = (.*?);\n/.exec(code)![1]!).questions, [["</script> ?", "`${1}`", "$&"]]);
+  const w = await world(1);
+  try {
+    const d = await w.streamer("her");
+    const g = d.bring("How_well-do you know me.txt", Buffer.from("Where did I grow up?\nBy the sea\nIn a city"));
+    assert.deepEqual([g.name, g.players, g.with, g.core, g.hint], ["How well do you know me", 8, ["mouse"], "canvas", "Tap the right answer"]);
+    assert.throws(() => d.bring("x.txt", Buffer.from("hello")), /needs a right answer/);
+    // A quiz may be called a whole question.
+    const long = "How well do you really know my old cat, Mister Whiskers?";
+    assert.equal(d.bring("x.txt", Buffer.from("A?\nb\nc"), { name: long }).name, "How well do you really know my old cat,");
   } finally {
     await w.stop();
   }

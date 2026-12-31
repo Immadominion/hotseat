@@ -599,7 +599,7 @@ function greet(): void {
   const name = room!.program.name;
   const free_ = room!.pads?.filter((n) => !n).length ?? 0;
   const press = together()
-    ? `${name}. ${tall() ? "Tap" : "Click"} the screen to ${free_ ? "join in" : "get in line"}. ${room!.program.players} play at once.`
+    ? `${name}${/[?!.]$/.test(name) ? "" : "."} ${tall() ? "Tap" : "Click"} the screen to ${free_ ? "join in" : "get in line"}. ${room!.program.players} play at once.`
     : `${name}. ${tall() ? "Tap" : "Click"} the screen to ${taken ? "get in line" : "play"}. A turn is ${lasts(room!.turn)}.`;
   if (!d.open) head(d.name, "is not here.");
   else if (d.goal) head(...fold(d.goal));
@@ -1061,7 +1061,9 @@ function pointers(t: number, dt: number): boolean {
     // The one whose turn it is in full. The others are paler, and gone when they have not moved for a while.
     const inIt = r ? r.state === "trying" : room?.seat.state === "held" ? room.seat.who === o.n : o.n === room?.owner;
     const brought = !r || still() || (!!c?.camein && c.landed > 0.98 && t > c.camein + 400);
-    const want = o.here && c && on && brought && !shut() ? (inIt ? 1 : t - o.moved < 4_000 ? 0.55 : 0) : 0;
+    // Where everybody has a finger of their own, the game shows whose is where.
+    const own_ = !r && !!room?.program.with?.includes("mouse") && !!room.pads?.includes(o.n);
+    const want = o.here && c && on && brought && !own_ && !shut() ? (inIt ? 1 : t - o.moved < 4_000 ? 0.55 : 0) : 0;
     o.seen += (want - o.seen) * (1 - Math.exp(-dt / 80));
     if ((on && Math.abs(o.x - o.sx) + Math.abs(o.y - o.sy) > 0.0005) || Math.abs(want - o.seen) > 0.01) more = true;
     if (!c) continue;

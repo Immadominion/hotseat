@@ -1,0 +1,1 @@
+{ "name": "Chalk", "line": "One pavement, and everybody has a chalk", "hint": "Draw it together before the rain", "kind": "Draw", "with": ["mouse"], "players": 8, "by": "Hotseat", "licence": "MIT", "front": 2, "colour": "#3d4657", "tags": ["8 together"], "core": "canvas", "file": "game.js" }

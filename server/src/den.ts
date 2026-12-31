@@ -114,6 +114,7 @@ export class Den {
       log: (l) => w.log(`${owner.login}: ${l}`),
       open: () => this.open,
       free: () => this.#row.free || (!this.price && !this.#air),
+      note: () => this.#row.goal,
       ended: (t, why, served, ms) => this.#ended(t, why, served, ms),
       used: (by) => by !== this.id && !this.#row.touched && !this.#here && this.#set({ touched: true }),
       more: () => this.#more(),
@@ -391,7 +392,7 @@ export class Den {
         this.#set({ door: on });
         if (!this.open) this.room.clear();
         return this.room.again();
-      case "goal": return void this.#set({ goal: clean(String(m.to ?? "")).slice(0, GOAL_LONG) });
+      case "goal": return this.#set({ goal: clean(String(m.to ?? "")).slice(0, GOAL_LONG) }), this.room.noted();
       case "name": return this.#call(String(m.to ?? ""));
       case "key":
         if (on || !this.#row.salt) this.#set({ salt: randomBytes(12).toString("hex") });
@@ -427,6 +428,7 @@ export class Den {
     // What was kept was the other game: there is nothing to go back to.
     const { left, now } = this.#row;
     if (this.#set({ program: p, goal: this.#dares.get(p) ?? "", left: undefined, touched: false, ...(this.room.awake ? {} : { now: undefined }) })) for (const m of [left, this.room.awake ? undefined : now]) if (m) await this.#w.cloud.forget(m).catch(() => {});
+    this.room.noted();
     this.#portrait(p);
   }
 

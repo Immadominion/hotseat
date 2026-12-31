@@ -1,6 +1,6 @@
 # For agents working on this code
 
-Hotseat lets a streamer's viewers play on the stream. What it is and who it is for: [`README.md`](README.md).
+Hotseat lets a streamer's viewers control what is on the stream: games, a quiz, a drawing board, a sponsor's challenge, or something the streamer built. What it is and who it is for: [`README.md`](README.md).
 
 ## What it is made of
 
@@ -19,7 +19,7 @@ Each starts in the root of the repository. What has to be installed first is in 
 | Run | Expect |
 |---|---|
 | `sh ops/games.sh` | `Ready:` and a folder. Without it the tests that need the games are skipped |
-| `cd server && npm ci && npm test` | 95 pass, 0 fail, in about a minute |
+| `cd server && npm ci && npm test` | 98 pass, 0 fail, in about a minute |
 | `cd server && npm run check` | no errors |
 | `cd web && npm ci && npm run check` | no errors |
 | `cd web && npm run build` | twenty lines that begin with `/a/`, the files of the page |

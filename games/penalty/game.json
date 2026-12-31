@@ -1,1 +1,1 @@
-{ "name": "Penalty", "line": "Bend it past a very odd keeper", "hint": "Swipe the ball at the goal", "kind": "Sport", "with": ["mouse"], "by": "Hotseat", "licence": "MIT", "front": 6, "colour": "#1f7f45", "tags": ["Record hunt"], "core": "canvas", "file": "game.js" }
+{ "name": "Penalty", "line": "Bend it past a very odd keeper", "hint": "Swipe the ball at the goal", "kind": "Sport", "with": ["mouse"], "by": "Hotseat", "licence": "MIT", "front": 8, "colour": "#1f7f45", "tags": ["Record hunt"], "core": "canvas", "file": "game.js" }

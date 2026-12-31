@@ -73,6 +73,32 @@ test("a game somebody wrote comes over the line, hears who plays, and says who w
   }
 });
 
+test("everybody's own finger and the streamer's note reach the game", { skip, timeout: 30_000 }, async () => {
+  const cloud = await virtax();
+  const box = await cloud.start("x-arcade", "three");
+  const code = `let told="";hotseat.on("note",t=>{told=t});let was="";(function f(){hotseat.ctx.fillRect(0,0,1280,720);const p=hotseat.players;
+    if(hotseat.note==="Draw my cat"&&told===hotseat.note&&p[1].hit.touch&&!p[5].touch)hotseat.score(1,Math.round(p[1].x+p[1].y));if(p[5].touch&&p[5].trail.length>1)hotseat.score(5,p[5].trail.length);if(p[1].here&&was==="down"&&!p[1].touch)hotseat.win(1);was=p[1].touch?"down":"up";requestAnimationFrame(f)})()`;
+  const s = new Screen(box.ip, { name: "Mine", hint: "", keys: false, with: ["mouse"], players: 8, load: { cart: "id=mine\ncore=canvas\nfile=game.js", files: () => [{ name: "game.js", bytes: Buffer.from(code) }] } }, box.port);
+  const news: string[] = [];
+  s.on("news", (what, text) => news.push(`${what} ${text}`));
+  const point = (n: number, x: number, y: number, on: boolean) => { const b = Buffer.alloc(10); (b[4] = n), (b[5] = on ? 1 : 0), b.writeUInt16LE(Math.round(x * 65535), 6), b.writeUInt16LE(Math.round(y * 65535), 8), s.send(TO_SEAT.point, b); };
+  try {
+    await until("it is on", () => news.includes("on mine"));
+    s.note("Draw my cat");
+    s.who(1, "#ff5136", true, "Zoe"), s.who(5, "#143cf0", true, "Noor");
+    point(1, 0.5, 0.25, true);
+    await until("where she pressed", () => news.includes("score 1 820"), 8_000, () => news.join());
+    for (let i = 0; i < 40; i++) point(5, i / 40, 0.5, true);
+    await until("everything his finger did in one frame", () => news.some((x) => /^score 5 ([2-9]|\d\d)/.test(x)), 8_000, () => news.join());
+    point(1, 0.5, 0.25, false);
+    await until("that she let go", () => news.includes("win 1"));
+    assert.ok(!news.some((x) => x.startsWith("trouble")), news.join());
+  } finally {
+    s.close();
+    await cloud.drop(box);
+  }
+});
+
 test("every game on the wall says what it is, whose it is and how it is played", { skip }, () => {
   assert.ok(GAMES.size > 5);
   for (const g of GAMES.values()) {

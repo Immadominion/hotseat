@@ -328,7 +328,17 @@ struct Canvas final : Show {
   void wheel(int d) override { call("wheel", JS_NewInt32(js, d)); }
   void key(uint32_t s, bool d) override { call("key", JS_NewUint32(js, s), JS_NewBool(js, d)); }
   void pad(int n, uint16_t m) override { call("pad", JS_NewInt32(js, n), JS_NewInt32(js, m)); }
+  void point(int n, float x, float y, bool d) override { call("point", JS_NewInt32(js, n), JS_NewFloat64(js, x * SW), JS_NewFloat64(js, y * SH), JS_NewBool(js, d)); }
   Who seats[PADS];
+  std::string wanted;
+  bool told = false;
+  void asks(const std::string& s) override {
+    if (s == wanted && told) return;
+    wanted = s, told = true;
+    // As with names: what these letters cannot write is left out here, and the page and the stream still show it.
+    auto t = letters.can(s) ? s : std::string();
+    call("note", JS_NewStringLen(js, t.data(), t.size()));
+  }
   void who(int n, const Who& w) override {
     if (n < 0 || n >= PADS) return;
     seats[n] = w;
@@ -999,6 +1009,7 @@ struct Canvas final : Show {
       JS_FreeValue(js, JS_Eval(js, same.c_str(), same.size(), "dice.js", JS_EVAL_TYPE_GLOBAL));
     }
     if (JS_IsException(hands)) { JSValue e = JS_GetException(js); wrong(e), JS_FreeValue(js, e), hands = JS_UNDEFINED; return; }
+    if (told = false; !wanted.empty()) asks(wanted);
     for (int i = 0; i < PADS; i++) if (seats[i].here) who(i, seats[i]);
     for (auto& t : tags) {
       JSValue o = JS_NewObject(js);

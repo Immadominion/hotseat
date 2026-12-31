@@ -1,6 +1,7 @@
-# Making a game for Hotseat
+# Making something for Hotseat
 
-One file of plain JavaScript. A streamer puts it on at {{address}}, and the people watching play it, on stream, with their own mouse, keyboard or phone.
+A game, a vote, a toy: anything people can do together on one screen. One file of plain JavaScript. A streamer puts it on at {{address}}, and the people
+watching control it, on stream, with their own mouse, keyboard or phone.
 Nothing to install, no server, no accounts: everything about players, names, colours and turns is done for you.
 
 ## Where it runs
@@ -35,11 +36,19 @@ hotseat.here                     // those who are playing right now
   p.n, p.name, p.color, p.here   // 0 to 7, their name, "#rrggbb", true while they hold the controller
   p.up p.down p.left p.right p.a p.b      // held right now
   p.hit.a, p.hit.left ...                 // true for the one frame in which it went down
+  p.x, p.y, p.touch, p.hit.touch          // their own finger or mouse, 0 to 1280 and 0 to 720, and whether it is down
+  p.trail                                 // every place it was in since the last frame, [{x, y, touch}], for drawing smooth lines
 hotseat.on("join", p => {})      // somebody takes a controller
 hotseat.on("leave", p => {})     // and puts it down
 hotseat.win(p)                   // somebody has won: the stream shows it
 hotseat.score(p, points)         // for the stream's own table of the best
+hotseat.note                     // what the streamer has written on the note on their desk, or ""
+hotseat.on("note", text => {})   // and when they change it
 ```
+
+With `@players 8` and `@controls mouse` everybody has a finger of their own, all at the same moment. That is what a quiz, a vote or a
+drawing board is made of. Show the finger yourself, with their name on it: the page draws no arrows over a game like that.
+It can be a finger on a phone, so make what they tap at least 90 pixels wide, and never wait for a finger to hover.
 
 The first player also has the mouse, and their arrows, Space and Enter arrive as key events too.
 In a game for one, the player changes every minute or so, in the middle of whatever is going on. `hotseat.players[0]` is whoever plays now. When nobody
@@ -74,6 +83,23 @@ has come yet it says `here` with an empty name, so that the mouse works: write n
 - Or let your AI do it. In your room the robot gives you an address for it; its tool `bring_game` takes the file as text, puts it on
   and says what went wrong if it stops. `look` shows it a picture of the screen, so it can see what it made.
 
+## A quiz needs no code
+
+Write the questions in a `.txt` file and drop that in. The right answer goes first, then up to three wrong ones, and an empty line before the
+next question. A line alone on top is what it is called. An AI in your room has a tool for it: `make_quiz`.
+
+```
+How well do you know me?
+
+Where did I grow up?
+By the sea
+In the mountains
+In a big city
+
+What was my first game?
+...
+```
+
 ## With our code on your own computer
 
 ```sh
@@ -83,4 +109,4 @@ guest/arcade/look.sh games/shove "60:p0=8 90:p0=24" 60 120 240
 
 This writes a picture of each of those frames (60 are a second) and says how long a frame takes.
 What goes in: `p<n>=<bits>` controller n holds these (up 1, down 2, left 4, right 8, a 16, b 32, added up); `m=x,y` the pointer, 0 to 1;
-`d` and `u` its button down and up; `w<n>=Name,rrggbb` who is there.
+`d` and `u` its button down and up; `w<n>=Name,rrggbb` who is there; `f<n>=x,y,1` the finger of player n, with 0 when it is up; `n=Draw_my_cat` the note.

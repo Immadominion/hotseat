@@ -4,6 +4,7 @@ import { randomBytes } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { words, type Hand, type Program } from "./games.ts";
+import { quiz, read } from "./quiz.ts";
 import type { Store } from "./store.ts";
 import { No } from "./twitch.ts";
 import { shortName } from "./wire.ts";
@@ -63,7 +64,7 @@ export function kind(name: string, b: Buffer): Kind {
     if (/\.(exe|com|bat)/i.test(b.toString("latin1", Math.max(0, b.length - 200_000)))) return { core: "dosbox_pure", with: ALL, ends: "zip" };
     throw new No(415, "There is no DOS game in that zip. A web game has to be one .html file with everything in it.");
   }
-  throw new No(415, "We can't play that kind of file yet. Bring a web game as one .html or .js file, a Game Boy, NES, SNES or Mega Drive game, a TIC-80 or WASM-4 cartridge, a Doom level, or a DOS game as a zip.");
+  throw new No(415, "We can't play that kind of file yet. Bring a web game as one .html or .js file, a Game Boy, NES, SNES or Mega Drive game, a TIC-80 or WASM-4 cartridge, a Doom level, a DOS game as a zip, or the questions of a quiz as a .txt file.");
 }
 
 /** What fits on a button: `Flap` of "Flap: a quick burst of speed", and never half a word. */
@@ -99,9 +100,19 @@ export class Bag {
   }
   /** Keeps a game, and answers what it is. The same person bringing one of the same name again has made it better: that one is replaced. */
   add(owner: string, file: string, b: Buffer, more: { name?: string; hint?: string } = {}): OwnRow {
+    const given = file.replace(/^.*[/\\]/, "").replace(/\.[^.]*$/, "").replace(/[_-]+/g, " ");
+    // Questions, written down. They become a quiz.
+    const asks = /\.txt$/i.test(file);
+    if (asks) {
+      if (b.length > 100_000) throw new No(413, "That is a lot of text. A quiz has 30 questions at the most.");
+      const q = read(b.toString("utf8"));
+      // What a quiz is called is often a question itself.
+      more = { ...more, name: shortName(more.name || q.name || given, 40) || "My quiz" };
+      b = quiz(more.name!, q.asks), file = "quiz.js";
+    }
     const k = kind(file, b);
     const t = k.core === "canvas" ? says(b.toString("utf8")) : {};
-    const name = shortName(more.name || t.name || file.replace(/^.*[/\\]/, "").replace(/\.[^.]*$/, "").replace(/[_-]+/g, " ")) || "My game";
+    const name = shortName(more.name || t.name || given, asks ? 40 : 25) || "My game";
     const all = this.#store.games(owner);
     const had = all.find((g) => g.name === name);
     const most = MOST[owner.startsWith("g") ? "guest" : "signed"];

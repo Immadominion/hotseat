@@ -45,6 +45,8 @@ interface Person {
   down: Set<string>;
   budget: number;
   filled: number;
+  /** Where their own finger is, in a game that several play at once with one each: 0 to 65535 across the picture. */
+  finger?: { x: number; y: number };
   /** Where they came from. */
   from: string;
   /** Only looks on, like the software somebody streams with. Nobody hears that they are here. */
@@ -89,6 +91,8 @@ export interface RoomOptions {
   open?(): boolean;
   /** May somebody take a turn without paying? */
   free?(): boolean;
+  /** What the streamer has written on the note. */
+  note?(): string;
   ended?(t: Ticket, why: EndReason, served: boolean, ms: number): void;
   /** Somebody did something to the computer. */
   used?(by: string): void;
@@ -603,6 +607,7 @@ export class Room {
   /** The computer knows whether anybody has its mouse, and who had it last: what they set going may still win.
    *  What runs on it may do something of its own while nobody has. */
   #seated(): void {
+    this.noted();
     if (this.together)
       return this.pads.held.forEach((h, port) => {
         const p = h && this.people.get(h.ticket.person);
@@ -611,6 +616,11 @@ export class Room {
     const seat = this.turns.seat;
     if (seat.state === "held") this.#hand(this.#main?.screen, seat.ticket.person);
     else this.#main?.screen.hand(this.#warm.colour, false, this.#warm.name);
+  }
+
+  /** What the note says, for a game that shows it. */
+  noted(): void {
+    this.#main?.screen.note(this.#o.note?.() ?? "");
   }
 
   /** Carry on from this copy. 0 goes back to the original. */
@@ -842,6 +852,7 @@ export class Room {
     if (press && !down && !letsGo) return;
     if (!letsGo && p.budget < 1) return;
     p.budget = Math.max(0, p.budget - 1);
+    if (this.together) return this.#finger(p, type, body, down);
     const s = this.#handOf(id);
     if (!s) return;
     if (type === TO_SEAT.key ? !s.program.keys : s.program.with && !s.program.with.includes("mouse")) return;
@@ -856,6 +867,22 @@ export class Room {
     this.#used = true;
     this.#o.used?.(id);
     s.send(type, body);
+  }
+
+  /** Where several play at once and the game takes a mouse, each has a finger of their own. Whose it is, is ours to say, never theirs. */
+  #finger(p: Person, type: number, body: Buffer, down: boolean): void {
+    const port = this.pads.port(p.id);
+    const s = this.#welcome(p.id) && port >= 0 ? this.#main?.screen : undefined;
+    if (!s?.program.with?.includes("mouse") || (type !== TO_SEAT.move && (type !== TO_SEAT.button || body[4] !== 1))) return;
+    if (type === TO_SEAT.move) p.finger = { x: body.readUInt16LE(4), y: body.readUInt16LE(6) };
+    else if (down) p.down.add("b1");
+    if (!p.finger) return;
+    this.pads.touched(p.id);
+    this.#used = true;
+    this.#o.used?.(p.id);
+    const b = Buffer.allocUnsafe(10);
+    body.copy(b, 0, 0, 4), (b[4] = port), (b[5] = p.down.has("b1") ? 1 : 0), b.writeUInt16LE(p.finger.x, 6), b.writeUInt16LE(p.finger.y, 8);
+    s.send(TO_SEAT.point, b);
   }
 
   /** What somebody holds down on a controller. Which one that is on the computer is ours to say, never theirs. */
